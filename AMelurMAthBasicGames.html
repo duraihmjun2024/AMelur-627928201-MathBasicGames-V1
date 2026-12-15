@@ -1,0 +1,2677 @@
+<!-- Part 1 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Math Basic Operations (+, −, ×, ÷) • Std 5 (Side Pathway &amp; U-Turn Bead Drop)</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --op-col-w: 40px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-main);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      padding: 3px 4px;
+      gap: 3px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 4px;
+      gap: 2px;
+      flex-shrink: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: nowrap;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .row-spinner-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .row-spinner-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .row-spinner-input {
+      width: 30px;
+      height: 20px;
+      background: #172238;
+      border: 1px solid #38bdf8;
+      border-radius: 3px;
+      color: #f8fafc;
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+    }
+
+    .user-top-inputs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .top-num-input {
+      width: 48px;
+      height: 20px;
+      background: #0f172a;
+      border: 1px solid #22c55e;
+      border-radius: 3px;
+      color: #f8fafc;
+      font-family: ui-monospace, monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0 2px;
+      outline: none;
+      position: relative;
+    }
+
+    .top-num-input:focus {
+      border-color: #fde047;
+    }
+
+    .top-instruction {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      background: #0f172a;
+      border: 1px solid #2b3b55;
+      border-radius: 5px;
+      padding: 1px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+      flex-shrink: 1;
+    }
+
+    .top-instruction.hidden-in-user {
+      display: none;
+    }
+
+    .op-tabs, .mode-tabs, .lang-tabs {
+      display: flex;
+      gap: 1px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .op-tab, .mode-tab, .lang-tab {
+      background: #172238;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 2px 3px;
+      min-width: 18px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .op-tab.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .mode-tab.active {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .lang-tab.active {
+      background: #7c3aed;
+      border-color: #a78bfa;
+      color: #fff;
+    }
+
+    .btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 3px;
+      min-width: 20px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      white-space: nowrap;
+      line-height: 1.1;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .btn:hover {
+      border-color: var(--sky);
+      background: #263652;
+    }
+
+    .btn.done-voice {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.55);
+    }
+
+    .btn-sky { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn-green { background: #15803d; border-color: #22c55e; color: #fff; }
+    .btn-amber { background: #b45309; border-color: #f59e0b; color: #fff; }
+    .btn-rose { background: #be123c; border-color: #fb7185; color: #fff; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 20px 146px;
+      gap: 4px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .workspace.right-collapsed {
+      grid-template-columns: 1fr 20px 0px;
+    }
+
+    .workspace.right-collapsed .right-drawer-card {
+      display: none;
+    }
+
+    .aligned-calc-wrap.main-area-collapsed {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .workspace,
+      .workspace.right-collapsed {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      html, body {
+        overflow: auto;
+      }
+    }
+
+    .mid-collapse-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .mid-collapse-btn {
+      width: 18px;
+      height: 58px;
+      border-radius: 6px;
+      border: 1px solid #38bdf8;
+      background: #172238;
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .mid-collapse-btn:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .aligned-calc-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .aligned-calc-inner {
+      min-width: 560px;
+      width: 100%;
+    }
+
+    .pv-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-family: ui-monospace, monospace;
+      font-size: 1.22rem;
+      font-weight: 900;
+    }
+
+    .pv-table th:first-child,
+    .pv-table td:first-child {
+      width: var(--op-col-w);
+    }
+
+    .pv-table th, .pv-table td {
+      border: 1px solid #334155;
+      padding: 2px 1px;
+      text-align: center;
+      position: relative;
+    }
+
+    .pv-table th {
+      background: #172238;
+      color: #7dd3fc;
+      font-size: 0.72rem;
+    }
+
+    .pv-table th.active-col-hdr,
+    .pv-table td.active-col-cell {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+    }
+
+    .clickable-digit-cell {
+      font-size: 1.22rem;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+      position: relative;
+    }
+
+    .clickable-digit-cell:hover {
+      background: rgba(56, 189, 248, 0.25) !important;
+    }
+
+    .clickable-digit-cell.digit-added {
+      background: rgba(34, 197, 94, 0.22) !important;
+      color: #86efac;
+    }
+
+    .clickable-digit-cell.digit-blocked {
+      opacity: 1 !important;
+      filter: none !important;
+      cursor: not-allowed;
+      background: inherit !important;
+      color: inherit !important;
+    }
+
+    .clickable-digit-cell.digit-blocked:hover {
+      background: inherit !important;
+    }
+
+    .prefix-zero-blank {
+      opacity: 1;
+      filter: none;
+      cursor: default;
+    }
+
+    .exp-sub {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #fcd34d;
+      line-height: 1;
+    }
+
+    .input-spot-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carry-input {
+      width: 28px;
+      height: 20px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.86rem;
+      font-weight: 900;
+      background: #1e293b;
+      border: 1.5px dashed #f59e0b;
+      color: #fde68a;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .carry-input:focus {
+      border-color: #fbbf24;
+      border-style: solid;
+    }
+
+    .carry-input.ok-carry,
+    .carry-input.ok-carry.locked-col {
+      background: #15803d !important;
+      border-color: #4ade80 !important;
+      border-style: solid !important;
+      color: #ffffff !important;
+    }
+
+    .carry-input.wrong-carry,
+    .carry-input.wrong-carry.locked-col {
+      background: #dc2626 !important;
+      border-color: #fca5a5 !important;
+      border-style: solid !important;
+      color: #ffffff !important;
+    }
+
+    .pv-input {
+      width: 34px;
+      height: 30px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-size: 1.22rem;
+      font-weight: 900;
+      background: #0b1120;
+      border: 1.5px solid #475569;
+      color: #f8fafc;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .pv-input:focus {
+      border-color: #38bdf8;
+    }
+
+    .carry-input.locked-col,
+    .pv-input.locked-col {
+      opacity: 1 !important;
+      filter: none !important;
+      cursor: not-allowed;
+      background: #0b1120;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .pv-input.ok-cell,
+    .pv-input.ok-cell.locked-col {
+      background: #15803d !important;
+      border-color: #4ade80 !important;
+      color: #ffffff !important;
+    }
+
+    .pv-input.wrong-cell,
+    .pv-input.wrong-cell.locked-col {
+      background: #dc2626 !important;
+      border-color: #fca5a5 !important;
+      color: #ffffff !important;
+    }
+
+    @keyframes errorBlinkAnim {
+      0%, 100% {
+        background-color: #dc2626;
+        border-color: #fca5a5;
+        box-shadow: 0 0 9px rgba(239, 68, 68, 0.9);
+        color: #ffffff;
+      }
+      50% {
+        background-color: #7f1d1d;
+        border-color: #f87171;
+        box-shadow: 0 0 2px rgba(239, 68, 68, 0.35);
+        color: #ffffff;
+      }
+    }
+
+    .error-blink {
+      animation: errorBlinkAnim 0.55s infinite ease-in-out !important;
+    }
+
+    @keyframes squareSpotBlinkAnim {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        background-color: #fde047;
+        border-color: #ffffff;
+        box-shadow: 0 0 7px 2px rgba(250, 204, 21, 0.95);
+      }
+      50% {
+        opacity: 0.25;
+        transform: scale(0.78);
+        background-color: #38bdf8;
+        border-color: #fde047;
+        box-shadow: 0 0 2px 0 rgba(56, 189, 248, 0.4);
+      }
+    }
+
+    .next-square-spot {
+      position: relative !important;
+      z-index: 6;
+    }
+
+    .next-square-spot::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 1.5px;
+      background-color: #fde047;
+      border: 1px solid #ffffff;
+      pointer-events: none;
+      z-index: 20;
+      animation: squareSpotBlinkAnim 0.8s infinite ease-in-out;
+    }
+
+    .instant-err-banner {
+      background: #991b1b;
+      border: 1px solid #f87171;
+      color: #ffffff;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .beads-stand {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 2px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .beads-rods {
+      display: grid;
+      grid-template-columns: var(--op-col-w) repeat(10, minmax(0, 1fr));
+      gap: 0;
+      align-items: stretch;
+      min-height: 114px;
+      padding: 2px 0;
+      background: #090e1a;
+      border-radius: 5px;
+      border: 1px solid #1e293b;
+      overflow: visible;
+    }
+
+    .beads-spacer-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #7dd3fc;
+      border-right: 1px solid #1e293b;
+    }
+
+    .bead-rod {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      position: relative;
+      border-top: 3px dashed #94a3b8;
+      border-bottom: 2px solid #475569;
+      border-right: 1px solid rgba(51, 65, 85, 0.55);
+      padding: 1px 1px;
+      overflow: visible;
+    }
+
+    .bead-rod:last-child {
+      border-right: none;
+    }
+
+    .bead-rod.active-rod {
+      background: rgba(56, 189, 248, 0.14);
+      border-top-color: #38bdf8;
+    }
+
+    .rod-top-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0px;
+      min-height: 20px;
+    }
+
+    .rod-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1px;
+      flex: 1;
+      width: 100%;
+      padding-bottom: 1px;
+      overflow: visible;
+      position: relative;
+    }
+
+    .ten-rect-overlay {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.22);
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      pointer-events: none;
+      z-index: 9;
+      transition: height 6s linear, opacity 0.4s ease;
+    }
+
+    .ten-rect-overlay.shrinking {
+      height: 10px !important;
+      opacity: 0.45;
+    }
+
+    .bead-pill {
+      width: 24px;
+      height: 6px;
+      border-radius: 999px;
+      background: #334155;
+      border: 1px solid #64748b;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.28s ease,
+                  background 0s linear,
+                  border-color 0s linear,
+                  box-shadow 0s linear,
+                  opacity 0.25s linear;
+    }
+
+    .bead-pill.active {
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      border-color: #bae6fd;
+    }
+
+    .bead-pill.carry-bead {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border-color: #fef08a;
+    }
+
+    .bead-pill.slip-bead {
+      width: 24px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border: 1px solid #e0e7ff;
+      box-shadow: 0 0 6px rgba(129, 140, 248, 0.7);
+    }
+
+    .bead-pill.rect-highlight {
+      width: 24px !important;
+      height: 6px !important;
+      border-radius: 999px !important;
+      box-shadow: 0 0 6px rgba(125, 211, 252, 0.85) !important;
+      z-index: 7;
+    }
+
+    .bead-pill.collapse-downward {
+      width: 24px !important;
+      height: 6px !important;
+      border-radius: 999px !important;
+      z-index: 7;
+    }
+
+    .bead-pill.recolor-downward {
+      width: 24px !important;
+      height: 6px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24) !important;
+      border-color: #fef08a !important;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 1) !important;
+      transition: none !important;
+      z-index: 8;
+    }
+
+    .rod-bottom-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rod-label {
+      font-family: ui-monospace, monospace;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    .rod-count {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #fde68a;
+      line-height: 1.1;
+    }
+
+    .rod-carry-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1.05;
+    }
+
+    .flying-bead {
+      position: fixed;
+      width: 24px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      border: 1px solid #e0f2fe;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .flying-bead.carry-fly {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border-color: #fef9c3;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.9);
+    }
+
+    .right-drawer-card {
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+
+    .voice-drawer-body {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px;
+    }
+
+    .voice-drawer-body.open {
+      display: flex;
+    }
+
+    .checklist-drawer-body {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .checklist-drawer-body.open {
+      display: flex;
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      background: #172238;
+      border: 1px solid #334155;
+    }
+
+    .chk-item.done {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+  </style>
+</head>
+
+
+
+
+
+
+<!-- Part 2 -->
+<body>
+  <div class="shell" id="mboRoot">
+    <div class="top-bar">
+      <div class="top-group">
+        <div class="lang-tabs">
+          <button type="button" class="lang-tab active" id="langEnBtn" onclick="setUiLanguage('en')" title="English">EN</button>
+          <button type="button" class="lang-tab" id="langTaBtn" onclick="setUiLanguage('ta')" title="Tamil">த</button>
+        </div>
+
+        <button type="button" class="btn btn-sky" id="topTtsBtn" onclick="runTts()" title="TTS">🔊</button>
+        <button type="button" class="btn btn-amber" id="topSttBtn" onclick="runStt()" title="STT">🎤</button>
+        <button type="button" class="btn btn-rose" id="topRecBtn" onclick="toggleAudioRec()" title="Audio">⏺</button>
+
+        <div class="row-spinner-wrap" id="rowSpinnerWrap" title="Rows (2-6)">
+          <span class="row-spinner-label">≡</span>
+          <input type="number" min="2" max="6" step="1" value="6" id="rowCountSpinner" class="row-spinner-input"
+            onchange="setAddRowCount(this.value)" oninput="setAddRowCount(this.value)" />
+        </div>
+
+        <div class="user-top-inputs" id="userTopInputs">
+          <span class="input-spot-wrap"><input type="text" id="userNum1" class="top-num-input" placeholder="N1" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap"><input type="text" id="userNum2" class="top-num-input" placeholder="N2" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap"><input type="text" id="userNum3" class="top-num-input" placeholder="N3" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap"><input type="text" id="userNum4" class="top-num-input" placeholder="N4" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap"><input type="text" id="userNum5" class="top-num-input" placeholder="N5" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap"><input type="text" id="userNum6" class="top-num-input" placeholder="N6" oninput="onTopUserNumbersChange()" /></span>
+          <button type="button" class="btn btn-sky" id="mainAreaToggleBtn" onclick="toggleMainCalcArea()" title="Expand / Collapse Beads &amp; Calculation Area">▸</button>
+        </div>
+
+        <button type="button" class="btn btn-green" id="checkStepBtn" onclick="checkCurrentOperation()" title="Check">✓</button>
+        <button type="button" class="btn" id="clearBtn" onclick="clearCurrentInputs()" title="Clear">↺</button>
+        <button type="button" class="btn" id="resetBeadsBtn" onclick="resetBeadsStand()" title="Reset Beads">🧮↺</button>
+
+        <span class="top-instruction" id="mboPrompt">...</span>
+        <span id="stepCounter" style="font-size:0.68rem;font-weight:800;color:#94a3b8;flex-shrink:0;">0/4</span>
+        <span id="mboScoreLabel" style="font-size:0.68rem;font-weight:800;color:#fde68a;flex-shrink:0;">0%</span>
+        <span id="mboFeedback" style="font-size:0.68rem;font-weight:800;color:#fde68a;flex-shrink:0;"></span>
+
+        <div class="op-tabs">
+          <button type="button" class="op-tab active" data-op="add" onclick="selectOperation('add')" title="+">+</button>
+          <button type="button" class="op-tab" data-op="sub" onclick="selectOperation('sub')" title="-">−</button>
+          <button type="button" class="op-tab" data-op="mul" onclick="selectOperation('mul')" title="x">×</button>
+          <button type="button" class="op-tab" data-op="div" onclick="selectOperation('div')" title="/">÷</button>
+        </div>
+
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="modeCompBtn" onclick="setQuestionInputMode('computer')" title="Computer">💻</button>
+          <button type="button" class="mode-tab" id="modeUserBtn" onclick="setQuestionInputMode('user')" title="User">✍️</button>
+        </div>
+
+        <button type="button" class="btn btn-amber" id="newBtn" onclick="newProblem()" title="New">🎲</button>
+        <button type="button" class="btn" id="homeBtn" onclick="goHome()" title="Home">🏠</button>
+        <button type="button" class="btn" id="fsBtn" onclick="toggleFs()" title="Fullscreen">⛶</button>
+        <span id="mboSubmitStatus" style="font-size:0.66rem;font-weight:800;color:#cbd5e1;flex-shrink:0;"></span>
+        <button type="button" class="btn btn-green" id="submitBtn" onclick="submitMboResult()" title="Submit">✔</button>
+      </div>
+    </div>
+
+    <div class="workspace right-collapsed" id="mboWorkspace">
+      <div class="card">
+        <div class="aligned-calc-wrap main-area-collapsed" id="alignedCalcWrap">
+          <div class="aligned-calc-inner">
+            <div class="beads-stand">
+              <div class="beads-rods" id="beadsRodsArea"></div>
+            </div>
+
+            <div id="placeValueArea"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mid-collapse-wrap">
+        <button type="button" class="mid-collapse-btn" id="midCollapseBtn" onclick="toggleRightPanel()">⟨</button>
+      </div>
+
+      <div class="card right-drawer-card">
+        <button type="button" class="btn btn-sky" style="width:100%;justify-content:space-between;padding:4px 6px;"
+          id="voiceDrawerToggleBtn" onclick="toggleVoiceDrawer()">
+          <span>🎙</span>
+          <span id="voiceDrawerArrow">▾</span>
+        </button>
+
+        <div class="voice-drawer-body" id="voiceDrawerBody">
+          <button type="button" class="btn btn-sky" style="width:100%;justify-content:center;" id="drawerTtsBtn" onclick="runTts()">🔊</button>
+          <button type="button" class="btn btn-amber" style="width:100%;justify-content:center;" id="drawerSttBtn" onclick="runStt()">🎤</button>
+          <button type="button" class="btn btn-rose" style="width:100%;justify-content:center;" id="recBtn" onclick="toggleAudioRec()">⏺</button>
+          <div id="sttOutput" style="font-size:0.74rem;color:#cbd5e1;background:#090e1a;border:1px solid #334155;border-radius:5px;padding:4px;min-height:24px;">
+            🎤 ...
+          </div>
+        </div>
+
+        <button type="button" class="btn" style="width:100%;justify-content:space-between;padding:4px 6px;"
+          id="checklistDrawerBtn" onclick="toggleChecklistDrawer()">
+          <span id="checklistSummaryLabel">✓ 0/3</span>
+          <span id="checklistDrawerArrow">▾</span>
+        </button>
+
+        <div class="checklist-drawer-body" id="checklistDrawerBody">
+          <div class="chk-item" id="chkTts"><span>🔊</span><span id="chkTtsVal">0</span></div>
+          <div class="chk-item" id="chkStt"><span>🎤</span><span id="chkSttVal">0</span></div>
+          <div class="chk-item" id="chkRec"><span>⏺</span><span id="chkRecVal">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+<!-- Part 3 -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const MBO_CONFIG = {
+      GAME_CODE: 'MBO5',
+      LEVEL_CODE: 'L01',
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbw-0ZiGBKEb7-0-L6dPWlwJ9vJtCmWJ9gtq_vZbR1EMZJg046rcyBJto1B7LYlPs8Mv/exec',
+      ADMIN_CODE: '5B15',
+      PASS_SCORE: 100,
+      ANIM_SPEED_FACTOR: 2.0
+    };
+
+    const PLACE_META_10 = [
+      { short: 'AC', en: 'Arab / 10^9', ta: 'நூறு கோடி', mult: 1000000000 },
+      { short: 'TC', en: 'Ten Crore', ta: 'பத்து கோடி', mult: 100000000 },
+      { short: 'C', en: 'Crore', ta: 'கோடி', mult: 10000000 },
+      { short: 'TL', en: 'Ten Lakh', ta: 'பத்து லட்சம்', mult: 1000000 },
+      { short: 'L', en: 'Lakh', ta: 'லட்சம்', mult: 100000 },
+      { short: 'TTh', en: 'Ten Thousand', ta: 'பத்தாயிரம்', mult: 10000 },
+      { short: 'Th', en: 'Thousand', ta: 'ஆயிரம்', mult: 1000 },
+      { short: 'H', en: 'Hundreds', ta: 'நூறு', mult: 100 },
+      { short: 'T', en: 'Tens', ta: 'பத்து', mult: 10 },
+      { short: 'O', en: 'Ones', ta: 'ஒன்று', mult: 1 }
+    ];
+
+    const UI_TEXT = {
+      en: {
+        recStop: '⏹',
+        recStart: '⏺',
+        listening: '🎤 ...',
+        heardPrefix: '🎤',
+        sttRecorded: '🎤 ✓',
+        sttCaptured: '🎤 ✓',
+        newSumMsg: '🎲 ✓',
+        okMsg: '✓',
+        exactQMsg: '✓',
+        contTypeMsg: '...',
+        checkBlinkMsg: '⚠',
+        usedOneChance: (boxName) => `${boxName}: 1 chance used`,
+        rightBlocked: (col) => `→ ${col} ✓/C first`,
+        unclickedNonZeroBlocked: (col) => `Click the pending digits in ${col}`,
+        carryErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
+        digitErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
+        divErr: (val) => `÷: ${val}≠`,
+        carryShortErr: (col) => `C ${col} ⚠`,
+        colShortErr: (col) => `${col} ⚠`,
+        uploading: '⏳',
+        submittedMsg: (pct) => `✔ ${pct}%`,
+        needAllOps: (pct) => `+/−/×/÷ 100% (${pct}%)`,
+        needVoice: '🔊 + 🎤 + ⏺'
+      },
+      ta: {
+        recStop: '⏹',
+        recStart: '⏺',
+        listening: '🎤 ...',
+        heardPrefix: '🎤',
+        sttRecorded: '🎤 ✓',
+        sttCaptured: '🎤 ✓',
+        newSumMsg: '🎲 ✓',
+        okMsg: '✓',
+        exactQMsg: '✓',
+        contTypeMsg: '...',
+        checkBlinkMsg: '⚠',
+        usedOneChance: (boxName) => `${boxName}: ஒரே ஒரு வாய்ப்பு`,
+        rightBlocked: (col) => `→ ${col} ✓/C first`,
+        unclickedNonZeroBlocked: (col) => `${col} இல் மீதமுள்ள எண்களை அழுத்தவும்`,
+        carryErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
+        digitErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
+        divErr: (val) => `÷: ${val}≠`,
+        carryShortErr: (col) => `C ${col} ⚠`,
+        colShortErr: (col) => `${col} ⚠`,
+        uploading: '⏳',
+        submittedMsg: (pct) => `✔ ${pct}%`,
+        needAllOps: (pct) => `+/−/×/÷ 100% (${pct}%)`,
+        needVoice: '🔊 + 🎤 + ⏺'
+      }
+    };
+
+    const mboParams = new URLSearchParams(window.location.search);
+    const mboCtx = {
+      stuId: (mboParams.get('stuId') || mboParams.get('code') || '5B15').trim().toUpperCase(),
+      shortCode: (mboParams.get('code') || mboParams.get('stuId') || '5B15').trim().toUpperCase().slice(0, 4),
+      name: (mboParams.get('name') || mboParams.get('firstName') || 'Student').trim(),
+      std: (mboParams.get('std') || '5').trim(),
+      dayNo: Number(mboParams.get('day') || mboParams.get('trial') || 1)
+    };
+
+    let mboState = {
+      lang: 'en',
+      op: 'add',
+      questionMode: 'computer',
+      addRowCount: 6,
+      problems: {},
+      solvedOps: {},
+      activeColIdx: 9,
+      beadsCounts: Array(10).fill(0),
+      carryBeadsCounts: Array(10).fill(0),
+      roundingRodIdx: -1,
+      roundingPhase: '',
+      clickedDigitKeys: {},
+      usedAnsBoxes: {},
+      usedCarryBoxes: {},
+      isAnimating: false,
+      mainAreaCollapsed: true,
+      rightCollapsed: true,
+      voiceDrawerOpen: false,
+      checklistDrawerOpen: false,
+      ttsCount: 0,
+      sttCount: 0,
+      sttTexts: [],
+      audioBlob: null,
+      mediaRecorder: null,
+      audioChunks: [],
+      isRecording: false,
+      startTime: Date.now()
+    };
+
+    function t() {
+      return UI_TEXT[mboState.lang] || UI_TEXT.en;
+    }
+
+    function ensureFullscreenActive() {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      ensureFullscreenActive();
+      document.addEventListener('pointerdown', ensureFullscreenActive, { once: true });
+      generateAllProblems();
+      buildBeadsStand();
+      syncTopNumberBoxesFromMode();
+      syncMainCalcAreaUI();
+      syncRightPanelUI();
+      renderOperation();
+      updateChecklistUI();
+    });
+
+    function setUiLanguage(langCode) {
+      mboState.lang = langCode === 'ta' ? 'ta' : 'en';
+      document.documentElement.lang = mboState.lang;
+      document.getElementById('langEnBtn').classList.toggle('active', mboState.lang === 'en');
+      document.getElementById('langTaBtn').classList.toggle('active', mboState.lang === 'ta');
+      renderOperation();
+      updateChecklistUI();
+    }
+
+    function getPromptInstructionHtml(pObj) {
+      if (mboState.lang === 'ta') {
+        return `<span style="color:#38bdf8;">${pObj.ta}</span>`;
+      }
+      return `<span>${pObj.en}</span>`;
+    }
+
+    function syncPromptVisibility() {
+      const promptEl = document.getElementById('mboPrompt');
+      if (!promptEl) return;
+      promptEl.classList.toggle('hidden-in-user', mboState.questionMode === 'user');
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function rand10Digit(minDigits = 6, maxDigits = 9) {
+      const len = randInt(minDigits, maxDigits);
+      let s = String(randInt(1, 9));
+      for (let i = 1; i < len; i++) {
+        s += String(randInt(0, 9));
+      }
+      return Number(s);
+    }
+
+    function getActiveTermsAdd(pObj) {
+      const allTerms = [
+        Number(pObj.n1) || 0,
+        Number(pObj.n2) || 0,
+        Number(pObj.n3) || 0,
+        Number(pObj.n4) || 0,
+        Number(pObj.n5) || 0,
+        Number(pObj.n6) || 0
+      ];
+      return allTerms.slice(0, mboState.addRowCount);
+    }
+
+    function buildProblemText(opKey, pObj) {
+      if (opKey === 'add') {
+        const terms = getActiveTermsAdd(pObj);
+        pObj.ans = terms.reduce((acc, v) => acc + v, 0);
+        const expr = `+ : ${terms.join(' + ')}`;
+        pObj.en = expr;
+        pObj.ta = expr;
+      } else if (opKey === 'sub') {
+        pObj.ans = pObj.n1 - pObj.n2;
+        pObj.en = `− : ${pObj.n1} − ${pObj.n2}`;
+        pObj.ta = `− : ${pObj.n1} − ${pObj.n2}`;
+      } else if (opKey === 'mul') {
+        pObj.ans = pObj.n1 * pObj.n2;
+        pObj.en = `× : ${pObj.n1} × ${pObj.n2}`;
+        pObj.ta = `× : ${pObj.n1} × ${pObj.n2}`;
+      } else if (opKey === 'div') {
+        pObj.ans = pObj.n2 > 0 ? Math.floor(pObj.n1 / pObj.n2) : 0;
+        pObj.en = `÷ : ${pObj.n1} ÷ ${pObj.n2}`;
+        pObj.ta = `÷ : ${pObj.n1} ÷ ${pObj.n2}`;
+      }
+    }
+
+    function setAddRowCount(val) {
+      const parsed = Math.max(2, Math.min(6, Number(val) || 6));
+      mboState.addRowCount = parsed;
+      const spinner = document.getElementById('rowCountSpinner');
+      if (spinner && Number(spinner.value) !== parsed) {
+        spinner.value = String(parsed);
+      }
+      if (mboState.problems.add) {
+        buildProblemText('add', mboState.problems.add);
+      }
+      syncTopNumberBoxesFromMode();
+      renderOperation();
+    }
+
+    function getActiveTopInputCount() {
+      return mboState.op === 'add' ? mboState.addRowCount : 2;
+    }
+
+    function syncTopNumberBoxesFromMode() {
+      const wrap = document.getElementById('userTopInputs');
+      if (wrap) {
+        wrap.classList.add('visible');
+      }
+      const activeCount = getActiveTopInputCount();
+      const p = mboState.problems[mboState.op];
+      const vals = p ? [p.n1, p.n2, p.n3 || 0, p.n4 || 0, p.n5 || 0, p.n6 || 0] : [0, 0, 0, 0, 0, 0];
+
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`userNum${i}`);
+        if (!el) continue;
+        const isShown = i <= activeCount;
+        el.style.display = isShown ? 'inline-block' : 'none';
+        el.disabled = !isShown;
+        if (!isShown) {
+          el.value = '';
+        } else if (mboState.questionMode === 'user') {
+          el.value = '';
+        } else {
+          const v = vals[i - 1];
+          el.value = v ? String(v) : '0';
+        }
+      }
+      updateNextActionBlink();
+    }
+
+    function onTopUserNumbersChange() {
+      const p = mboState.problems[mboState.op];
+      if (!p) return;
+      const activeCount = getActiveTopInputCount();
+
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`userNum${i}`);
+        if (!el) continue;
+        if (i > activeCount) {
+          el.value = '';
+          p[`n${i}`] = 0;
+          continue;
+        }
+        const cleaned = (el.value || '').replace(/[^0-9]/g, '').slice(0, 10);
+        if (el.value !== cleaned) el.value = cleaned;
+        p[`n${i}`] = Number(cleaned) || 0;
+      }
+
+      if (mboState.op === 'sub' && p.n1 < p.n2) {
+        const hi = Math.max(p.n1, p.n2);
+        const lo = Math.min(p.n1, p.n2);
+        p.n1 = hi;
+        p.n2 = lo;
+      }
+
+      mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
+      buildProblemText(mboState.op, p);
+      renderOperation();
+    }
+
+    function generateAllProblems() {
+      const a1 = rand10Digit(6, 9);
+      const a2 = rand10Digit(6, 9);
+      const a3 = rand10Digit(6, 9);
+      const a4 = rand10Digit(6, 9);
+      const a5 = rand10Digit(6, 9);
+      const a6 = rand10Digit(6, 9);
+
+      const b1 = rand10Digit(8, 10);
+      const b2 = rand10Digit(6, Math.min(9, String(b1).length));
+      const subHi = Math.max(b1, b2);
+      const subLo = Math.min(b1, b2);
+
+      const m1 = rand10Digit(6, 9);
+      const m2 = randInt(2, 9);
+
+      const dDivisor = randInt(2, 9);
+      const dQuotient = rand10Digit(6, 9);
+      const dDividend = dDivisor * dQuotient;
+
+      mboState.problems = {
+        add: { sym: '+', n1: a1, n2: a2, n3: a3, n4: a4, n5: a5, n6: a6, ans: 0 },
+        sub: { sym: '−', n1: subHi, n2: subLo, ans: subHi - subLo },
+        mul: { sym: '×', n1: m1, n2: m2, ans: m1 * m2 },
+        div: { sym: '÷', n1: dDividend, n2: dDivisor, ans: dQuotient }
+      };
+      ['add', 'sub', 'mul', 'div'].forEach(function (k) {
+        buildProblemText(k, mboState.problems[k]);
+      });
+      mboState.solvedOps = {};
+      mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
+    }
+
+    function setQuestionInputMode(mode) {
+      mboState.questionMode = mode;
+      document.getElementById('modeCompBtn').classList.toggle('active', mode === 'computer');
+      document.getElementById('modeUserBtn').classList.toggle('active', mode === 'user');
+      if (mode === 'computer') {
+        generateAllProblems();
+      } else {
+        mboState.clickedDigitKeys = {};
+        mboState.usedAnsBoxes = {};
+        mboState.usedCarryBoxes = {};
+      }
+      syncPromptVisibility();
+      syncTopNumberBoxesFromMode();
+      resetBeadsStand();
+      renderOperation();
+    }
+
+    function syncMainCalcAreaUI() {
+      const wrap = document.getElementById('alignedCalcWrap');
+      const btn = document.getElementById('mainAreaToggleBtn');
+      if (wrap) wrap.classList.toggle('main-area-collapsed', mboState.mainAreaCollapsed);
+      if (btn) btn.textContent = mboState.mainAreaCollapsed ? '▸' : '▾';
+      updateNextActionBlink();
+    }
+
+    function toggleMainCalcArea() {
+      mboState.mainAreaCollapsed = !mboState.mainAreaCollapsed;
+      syncMainCalcAreaUI();
+    }
+
+    function syncRightPanelUI() {
+      const ws = document.getElementById('mboWorkspace');
+      const btn = document.getElementById('midCollapseBtn');
+      if (ws) ws.classList.toggle('right-collapsed', mboState.rightCollapsed);
+      if (btn) btn.textContent = mboState.rightCollapsed ? '⟨' : '⟩';
+    }
+
+    function toggleRightPanel() {
+      mboState.rightCollapsed = !mboState.rightCollapsed;
+      syncRightPanelUI();
+    }
+
+
+
+
+
+
+<!-- Part 4 -->
+    function animMs(baseMs) {
+      return Math.max(20, Math.round(baseMs * MBO_CONFIG.ANIM_SPEED_FACTOR));
+    }
+
+    function animSec(baseSec) {
+      return (baseSec * MBO_CONFIG.ANIM_SPEED_FACTOR).toFixed(2);
+    }
+
+    function clearStaleDigitErrors() {
+      document.querySelectorAll('.clickable-digit-cell.error-blink').forEach(function (cell) {
+        cell.classList.remove('error-blink');
+      });
+    }
+
+    function getAnsBoxLockKey(colIdx) {
+      return `${mboState.op}_pv_${colIdx}`;
+    }
+
+    function getCarryBoxLockKey(colIdx) {
+      return `${mboState.op}_carry_${colIdx}`;
+    }
+
+    function isAnsBoxLockedBySingleChance(colIdx) {
+      return Boolean(mboState.usedAnsBoxes[getAnsBoxLockKey(colIdx)]);
+    }
+
+    function isCarryBoxLockedBySingleChance(colIdx) {
+      return Boolean(mboState.usedCarryBoxes[getCarryBoxLockKey(colIdx)]);
+    }
+
+    function launchFlyingBeadsFromElement(sourceEl, targetRodIdx, count, isCarry, onAllLanded, overrideStartRect, directToSidePath) {
+      const targetRod = document.getElementById(`beadRod${targetRodIdx}`);
+      const standArea = document.getElementById('beadsRodsArea');
+      if ((!sourceEl && !overrideStartRect) || !targetRod || count <= 0) {
+        if (typeof onAllLanded === 'function') onAllLanded();
+        return;
+      }
+
+      const sRect = overrideStartRect || sourceEl.getBoundingClientRect();
+      const tRect = targetRod.getBoundingClientRect();
+      const standRect = standArea ? standArea.getBoundingClientRect() : tRect;
+      const flyCount = Math.min(count, 18);
+      const baseStack = (mboState.beadsCounts[targetRodIdx] || 0) + (mboState.carryBeadsCounts[targetRodIdx] || 0);
+
+      const startX = sRect.left + sRect.width / 2 - 12;
+      const startY = sRect.top + sRect.height / 2 - 5;
+      const portCenterX = tRect.left + tRect.width / 2 - 12;
+
+      const useRightSidePath = startX >= portCenterX;
+      const sideLaneX = useRightSidePath
+        ? Math.min(window.innerWidth - 36, Math.max(startX, portCenterX) + 34)
+        : Math.max(12, Math.min(startX, portCenterX) - 34);
+      const sideTopLaneY = Math.max(10, standRect.top - 16);
+      const uTurnEntryX = portCenterX + (useRightSidePath ? 12 : -12);
+      const uTurnApexY = Math.max(6, sideTopLaneY - 10);
+
+      const perBeadSlotDelay = 240;
+      const bottomMetaEl = targetRod.querySelector('.rod-bottom-meta');
+      const stackFloorY = bottomMetaEl
+        ? bottomMetaEl.getBoundingClientRect().top - 7
+        : tRect.bottom - 24;
+
+      for (let i = 0; i < flyCount; i++) {
+        const stackSlotFromBottom = Math.min(17, baseStack + i);
+        const slipOffsetX = stackSlotFromBottom >= 9
+          ? ((stackSlotFromBottom % 2 === 0 ? 1 : -1) * 5)
+          : 0;
+        const targetY = stackFloorY - stackSlotFromBottom * 8.0;
+        const t0 = i * perBeadSlotDelay;
+        const isLastBead = i === flyCount - 1;
+
+        (function (slotDelay, dropDestY, slipX, lastOne) {
+          const fly = document.createElement('div');
+          fly.className = 'flying-bead' + (isCarry ? ' carry-fly' : '');
+          fly.style.left = `${startX}px`;
+          fly.style.top = `${startY}px`;
+          fly.style.opacity = '1';
+          fly.style.transform = 'scale(1.05)';
+          document.body.appendChild(fly);
+
+          if (directToSidePath) {
+            requestAnimationFrame(function () {
+              fly.style.transition = 'left 0.16s linear, top 0.16s linear, transform 0.16s ease';
+              fly.style.left = `${sideLaneX}px`;
+              fly.style.top = `${startY}px`;
+            });
+          } else {
+            setTimeout(function () {
+              fly.style.transition = 'left 0.16s ease-out, top 0.16s ease-out, transform 0.16s ease';
+              fly.style.left = `${sideLaneX}px`;
+              fly.style.top = `${startY}px`;
+            }, slotDelay + 20);
+          }
+
+          setTimeout(function () {
+            fly.style.transition = 'left 0.20s ease-in-out, top 0.20s ease-in-out, transform 0.20s ease';
+            fly.style.left = `${sideLaneX}px`;
+            fly.style.top = `${sideTopLaneY}px`;
+          }, slotDelay + 190);
+
+          setTimeout(function () {
+            fly.style.transition = 'left 0.16s ease-in-out, top 0.16s ease-in-out, transform 0.16s ease';
+            fly.style.left = `${uTurnEntryX}px`;
+            fly.style.top = `${uTurnApexY}px`;
+            fly.style.transform = 'scale(1.14)';
+          }, slotDelay + 400);
+
+          setTimeout(function () {
+            fly.style.transition = 'left 0.18s ease-in, top 0.18s ease-in, transform 0.18s ease, opacity 0.10s ease';
+            fly.style.left = `${portCenterX + slipX}px`;
+            fly.style.top = `${dropDestY}px`;
+            fly.style.transform = 'scale(1)';
+          }, slotDelay + 570);
+
+          setTimeout(function () {
+            if (isCarry) {
+              mboState.carryBeadsCounts[targetRodIdx] = Math.min(27, (mboState.carryBeadsCounts[targetRodIdx] || 0) + 1);
+            } else {
+              mboState.beadsCounts[targetRodIdx] = Math.min(27, (mboState.beadsCounts[targetRodIdx] || 0) + 1);
+            }
+            buildBeadsStand();
+            refreshExpandedSubDigits();
+            fly.style.opacity = '0';
+            setTimeout(function () {
+              if (fly.parentNode) fly.parentNode.removeChild(fly);
+              if (lastOne && typeof onAllLanded === 'function') {
+                onAllLanded();
+              }
+            }, 60);
+          }, slotDelay + 760);
+        })(t0, targetY, slipOffsetX, isLastBead);
+      }
+    }
+
+    function normalizeRodCarryOverflow(startColIdx) {
+      let idx = startColIdx;
+      while (idx >= 0) {
+        const dBeads = mboState.beadsCounts[idx] || 0;
+        const cBeads = mboState.carryBeadsCounts[idx] || 0;
+        const totalHere = dBeads + cBeads;
+
+        if (totalHere >= 10) {
+          const carryOut = 1;
+          const topTenStart = Math.max(1, totalHere - 9);
+          const bottomTenthBeadIdx = topTenStart;
+          const beadPitchPx = 7.5;
+          const stepMs = 650;
+          const shrinkDurSec = 0.65;
+          const shrinkingBeads = [];
+          for (let b = totalHere; b > bottomTenthBeadIdx; b--) {
+            shrinkingBeads.push(b);
+          }
+
+          mboState.isAnimating = true;
+          updateNextActionBlink();
+          mboState.roundingRodIdx = idx;
+          mboState.roundingPhase = 'rect';
+          buildBeadsStand();
+
+          shrinkingBeads.forEach(function (beadNum, stepOrder) {
+            setTimeout(function () {
+              const pillEl = document.querySelector(`#beadRod${idx} .rod-stack [data-bead-num="${beadNum}"]`);
+              const rectOverlay = document.querySelector(`#beadRod${idx} .ten-rect-overlay`);
+              const moveDownPx = (beadNum - bottomTenthBeadIdx) * beadPitchPx;
+              if (pillEl) {
+                pillEl.style.transition = `transform ${shrinkDurSec}s linear, opacity ${shrinkDurSec}s linear`;
+                pillEl.style.transform = `translate(0px, ${moveDownPx}px) scale(0.2)`;
+                pillEl.style.opacity = '0';
+              }
+              if (rectOverlay) {
+                const remSpan = Math.max(1, 10 - (stepOrder + 1));
+                rectOverlay.style.transition = `height ${shrinkDurSec}s linear`;
+                rectOverlay.style.height = `${Math.max(10, remSpan * beadPitchPx + 4)}px`;
+              }
+            }, stepOrder * stepMs);
+          });
+
+          const totalShrinkMs = shrinkingBeads.length * stepMs + 50;
+          setTimeout(function () {
+            const bottomTenthEl = document.querySelector(`#beadRod${idx} .rod-stack [data-bead-num="${bottomTenthBeadIdx}"]`);
+            if (bottomTenthEl) {
+              bottomTenthEl.classList.add('recolor-downward');
+            }
+            const shrunkTenthRect = bottomTenthEl ? bottomTenthEl.getBoundingClientRect() : null;
+
+            mboState.roundingRodIdx = -1;
+            mboState.roundingPhase = '';
+            if (dBeads >= 10) {
+              mboState.beadsCounts[idx] = dBeads - 10;
+            } else {
+              const neededFromCarry = 10 - dBeads;
+              mboState.beadsCounts[idx] = 0;
+              mboState.carryBeadsCounts[idx] = Math.max(0, cBeads - neededFromCarry);
+            }
+            buildBeadsStand();
+            refreshExpandedSubDigits();
+            syncColumnLockState();
+
+            if (idx > 0) {
+              const leftIdx = idx - 1;
+              launchFlyingBeadsFromElement(null, leftIdx, carryOut, true, function () {
+                normalizeRodCarryOverflow(leftIdx);
+                normalizeRodCarryOverflow(idx);
+              }, shrunkTenthRect, true);
+            } else {
+              mboState.isAnimating = false;
+              syncColumnLockState();
+              updateNextActionBlink();
+            }
+          }, totalShrinkMs);
+          return;
+        }
+        break;
+      }
+      mboState.isAnimating = false;
+      buildBeadsStand();
+      refreshExpandedSubDigits();
+      syncColumnLockState();
+      updateNextActionBlink();
+    }
+
+    function onCalculationDigitClick(cellEl, colIdx, digitVal, rowTag) {
+      if (!isRightSideReadyForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx);
+        showRightBlockWarning(blocker);
+        return;
+      }
+      if (mboState.isAnimating) {
+        return;
+      }
+
+      clearStaleDigitErrors();
+      mboState.activeColIdx = colIdx;
+      const dNum = Math.max(0, Math.min(9, Number(digitVal) || 0));
+      const key = `${mboState.op}_${rowTag}_${colIdx}`;
+
+      if (!mboState.clickedDigitKeys[key]) {
+        mboState.clickedDigitKeys[key] = true;
+        if (cellEl) {
+          cellEl.classList.remove('error-blink');
+          cellEl.classList.add('digit-added');
+        }
+        highlightActiveColumn(colIdx);
+
+        if (dNum > 0) {
+          mboState.isAnimating = true;
+          updateNextActionBlink();
+          launchFlyingBeadsFromElement(cellEl, colIdx, dNum, false, function () {
+            normalizeRodCarryOverflow(colIdx);
+          });
+        } else {
+          syncColumnLockState();
+          updateNextActionBlink();
+        }
+        return;
+      }
+      highlightActiveColumn(colIdx);
+    }
+
+    function buildBeadsStand() {
+      const area = document.getElementById('beadsRodsArea');
+      if (!area) return;
+      area.innerHTML = '';
+
+      const spacer = document.createElement('div');
+      spacer.className = 'beads-spacer-col';
+      spacer.textContent = '🧮';
+      area.appendChild(spacer);
+
+      for (let r = 0; r < 10; r++) {
+        const rod = document.createElement('div');
+        rod.className = 'bead-rod' + (mboState.activeColIdx === r ? ' active-rod' : '');
+        rod.id = `beadRod${r}`;
+
+        const digitBeads = mboState.beadsCounts[r] || 0;
+        const carryBeads = mboState.carryBeadsCounts[r] || 0;
+        const totalBeads = digitBeads + carryBeads;
+        const totalPlaceValue = totalBeads * PLACE_META_10[r].mult;
+        const isRoundingThisRod = mboState.roundingRodIdx === r;
+        const topTenStart = Math.max(1, totalBeads - 9);
+
+        const topMeta = document.createElement('div');
+        topMeta.className = 'rod-top-meta';
+        if (carryBeads > 0) {
+          const cTag = document.createElement('div');
+          cTag.className = 'rod-carry-tag';
+          cTag.textContent = `c=${carryBeads}`;
+          topMeta.appendChild(cTag);
+        }
+        const countEl = document.createElement('div');
+        countEl.className = 'rod-count';
+        countEl.id = `beadRodCount${r}`;
+        countEl.textContent = String(totalPlaceValue);
+        topMeta.appendChild(countEl);
+        rod.appendChild(topMeta);
+
+        const stackEl = document.createElement('div');
+        stackEl.className = 'rod-stack';
+        const renderCount = Math.max(10, totalBeads);
+        const beadPitchPx = 7.5;
+
+        for (let b = 1; b <= renderCount; b++) {
+          const pill = document.createElement('div');
+          pill.setAttribute('data-bead-num', String(b));
+          const isDigitActive = b <= digitBeads;
+          const isCarryActive = !isDigitActive && b <= totalBeads;
+          const isSlipBead = b >= 10 && b <= totalBeads;
+          const slipPx = isSlipBead ? ((b % 2 === 0 ? 1 : -1) * 5) : 0;
+          const isInTopTenGroup = isRoundingThisRod && b >= topTenStart && b <= totalBeads;
+
+          pill.className = 'bead-pill' +
+            (isDigitActive ? ' active' : '') +
+            (isCarryActive ? ' carry-bead' : '') +
+            (isSlipBead ? ' slip-bead' : '') +
+            (isInTopTenGroup ? ' rect-highlight' : '');
+
+          if (slipPx !== 0) {
+            pill.style.transform = `translateX(${slipPx}px)`;
+          }
+
+          pill.onclick = (function (rodIdx, beadVal) {
+            return function () {
+              if (!isRightSideReadyForColumn(rodIdx)) {
+                const blocker = findFirstRightBlocker(rodIdx);
+                showRightBlockWarning(blocker);
+                return;
+              }
+              if (!areAllNonZeroDigitsClickedInColumn(rodIdx)) {
+                const pendingCell = findFirstUnclickedNonZeroCellInColumn(rodIdx);
+                showUnclickedNonZeroWarning(rodIdx, pendingCell);
+                return;
+              }
+              mboState.activeColIdx = rodIdx;
+              const nextVal = mboState.beadsCounts[rodIdx] === beadVal ? beadVal - 1 : beadVal;
+              mboState.beadsCounts[rodIdx] = Math.max(0, Math.min(27, nextVal));
+              normalizeRodCarryOverflow(rodIdx);
+
+              const pvEl = document.getElementById(`pv${rodIdx}`);
+              if (pvEl && mboState.op !== 'div' && !isAnsBoxLockedBySingleChance(rodIdx)) {
+                const modVal = mboState.beadsCounts[rodIdx] % 10;
+                pvEl.value = modVal > 0 ? String(modVal) : '';
+                validateDigitAtIndex(rodIdx, pvEl, true);
+              } else {
+                highlightActiveColumn(rodIdx);
+              }
+            };
+          })(r, b);
+          stackEl.appendChild(pill);
+        }
+
+        if (isRoundingThisRod && mboState.roundingPhase === 'rect') {
+          const rectEl = document.createElement('div');
+          rectEl.className = 'ten-rect-overlay';
+          const tenSpanCount = Math.min(10, Math.max(10, totalBeads - topTenStart + 1));
+          const fullRectHeight = tenSpanCount * beadPitchPx + 6;
+          const bottomOffsetPx = Math.max(1, (topTenStart - 1) * beadPitchPx - 2);
+          rectEl.style.bottom = `${bottomOffsetPx}px`;
+          rectEl.style.height = `${fullRectHeight}px`;
+          stackEl.appendChild(rectEl);
+        }
+
+        rod.appendChild(stackEl);
+
+        const bottomMeta = document.createElement('div');
+        bottomMeta.className = 'rod-bottom-meta';
+        const lbl = document.createElement('div');
+        lbl.className = 'rod-label';
+        lbl.textContent = PLACE_META_10[r].short;
+        bottomMeta.appendChild(lbl);
+        rod.appendChild(bottomMeta);
+
+        area.appendChild(rod);
+      }
+    }
+
+    function syncCarryBeadsAtIndex(colIdx, carryNum, sourceEl) {
+      const clampedCarry = Math.max(0, Math.min(9, Number(carryNum) || 0));
+      const alreadyOnRod = mboState.carryBeadsCounts[colIdx] || 0;
+      if (clampedCarry > 0 && alreadyOnRod === clampedCarry) {
+        buildBeadsStand();
+        refreshExpandedSubDigits();
+        syncColumnLockState();
+        updateNextActionBlink();
+        return;
+      }
+      mboState.carryBeadsCounts[colIdx] = 0;
+      buildBeadsStand();
+      if (clampedCarry > 0 && sourceEl) {
+        mboState.isAnimating = true;
+        updateNextActionBlink();
+        launchFlyingBeadsFromElement(sourceEl, colIdx, clampedCarry, true, function () {
+          normalizeRodCarryOverflow(colIdx);
+        });
+      } else {
+        normalizeRodCarryOverflow(colIdx);
+      }
+    }
+
+    function resetBeadsStand() {
+      mboState.beadsCounts = Array(10).fill(0);
+      mboState.carryBeadsCounts = Array(10).fill(0);
+      mboState.roundingRodIdx = -1;
+      mboState.roundingPhase = '';
+      mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
+      mboState.isAnimating = false;
+      document.querySelectorAll('.clickable-digit-cell').forEach(function (cell) {
+        cell.classList.remove('digit-added', 'error-blink');
+      });
+      buildBeadsStand();
+      refreshExpandedSubDigits();
+      syncColumnLockState();
+      updateNextActionBlink();
+    }
+
+    function highlightActiveColumn(colIdx) {
+      mboState.activeColIdx = colIdx;
+      document.querySelectorAll('.pv-table th, .pv-table td').forEach(function (cell) {
+        cell.classList.remove('active-col-hdr', 'active-col-cell');
+      });
+      const tableColPos = colIdx + 1;
+      document.querySelectorAll('.pv-table tr').forEach(function (tr, rowIdx) {
+        const targetCell = tr.children[tableColPos];
+        if (targetCell) {
+          targetCell.classList.add(rowIdx === 0 ? 'active-col-hdr' : 'active-col-cell');
+        }
+      });
+      refreshExpandedSubDigits();
+      buildBeadsStand();
+      syncColumnLockState();
+      updateNextActionBlink();
+    }
+
+    function findFirstUnclickedNonZeroCellInColumn(colIdx) {
+      const cells = document.querySelectorAll(`.clickable-digit-cell[data-col="${colIdx}"]`);
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const dVal = Number(cell.getAttribute('data-digit') || '0');
+        const rowTag = cell.getAttribute('data-row');
+        if (dVal > 0) {
+          const key = `${mboState.op}_${rowTag}_${colIdx}`;
+          if (!mboState.clickedDigitKeys[key]) {
+            return cell;
+          }
+        }
+      }
+      return null;
+    }
+
+    function areAllNonZeroDigitsClickedInColumn(colIdx) {
+      return findFirstUnclickedNonZeroCellInColumn(colIdx) === null;
+    }
+
+    function showUnclickedNonZeroWarning(colIdx, pendingCell) {
+      const u = t();
+      clearStaleDigitErrors();
+      showInstantError(u.unclickedNonZeroBlocked(PLACE_META_10[colIdx].short));
+      if (pendingCell) {
+        pendingCell.classList.add('error-blink');
+      }
+      updateNextActionBlink();
+    }
+
+    function findFirstRightBlocker(colIdx) {
+      if (mboState.op === 'div') return null;
+      const p = mboState.problems[mboState.op];
+      if (!p) return null;
+      const expectedDigits = digits10(p.ans);
+      const expectedCarries = mboState.op === 'add' ? getExpectedCarriesAdd(p) : null;
+
+      for (let r = 9; r > colIdx; r--) {
+        const pvEl = document.getElementById(`pv${r}`);
+        const pvVal = pvEl ? (pvEl.value || '').trim() : '';
+        if (pvVal === '' || pvVal !== expectedDigits[r]) {
+          return { type: 'pv', colIdx: r, short: PLACE_META_10[r].short, el: pvEl };
+        }
+
+        if (mboState.op === 'add' && r > 0) {
+          const carryColIdx = r - 1;
+          const crEl = document.getElementById(`carry${carryColIdx}`);
+          const crVal = crEl ? (crEl.value || '').trim() : '';
+          const expCarry = expectedCarries[carryColIdx];
+          if (expCarry > 0) {
+            if (crVal === '' || Number(crVal) !== expCarry) {
+              return { type: 'carry', colIdx: carryColIdx, short: PLACE_META_10[carryColIdx].short, el: crEl };
+            }
+          } else if (crVal !== '' && Number(crVal) !== 0) {
+            return { type: 'carry', colIdx: carryColIdx, short: PLACE_META_10[carryColIdx].short, el: crEl };
+          }
+        }
+      }
+      return null;
+    }
+
+    function isRightSideReadyForColumn(colIdx) {
+      return findFirstRightBlocker(colIdx) === null;
+    }
+
+    function isCarryBoxEnabledForColumn(carryColIdx) {
+      if (mboState.op !== 'add') return false;
+      if (isCarryBoxLockedBySingleChance(carryColIdx)) return false;
+      const rightColIdx = carryColIdx + 1;
+      if (rightColIdx > 9) return false;
+      if (!isRightSideReadyForColumn(rightColIdx)) return false;
+
+      const p = mboState.problems.add;
+      if (!p) return false;
+      const expectedDigits = digits10(p.ans);
+      const pvEl = document.getElementById(`pv${rightColIdx}`);
+      const pvVal = pvEl ? (pvEl.value || '').trim() : '';
+      return pvVal !== '' && pvVal === expectedDigits[rightColIdx];
+    }
+
+    function showRightBlockWarning(blocker) {
+      if (!blocker) return;
+      const u = t();
+      clearStaleDigitErrors();
+      showInstantError(u.rightBlocked(blocker.short));
+      if (blocker.el && !blocker.el.disabled) {
+        blocker.el.classList.add('error-blink');
+        try { blocker.el.focus(); } catch (e) {}
+      }
+      updateNextActionBlink();
+    }
+
+    function syncColumnLockState() {
+      if (mboState.op === 'div') return;
+      for (let idx = 9; idx >= 0; idx--) {
+        const unlocked = isRightSideReadyForColumn(idx) && !isAnsBoxLockedBySingleChance(idx);
+        const pvEl = document.getElementById(`pv${idx}`);
+        if (pvEl) {
+          pvEl.disabled = !unlocked;
+          pvEl.classList.toggle('locked-col', !unlocked);
+        }
+        if (idx < 9) {
+          const crEl = document.getElementById(`carry${idx}`);
+          if (crEl) {
+            const carryUnlocked = isCarryBoxEnabledForColumn(idx);
+            crEl.disabled = !carryUnlocked;
+            crEl.classList.toggle('locked-col', !carryUnlocked);
+          }
+        }
+      }
+      document.querySelectorAll('.clickable-digit-cell[data-col]').forEach(function (td) {
+        const cIdx = Number(td.getAttribute('data-col'));
+        const unlocked = isRightSideReadyForColumn(cIdx);
+        td.classList.toggle('digit-blocked', !unlocked);
+      });
+    }
+
+    function attachSquareSpot(targetEl) {
+      if (!targetEl) return;
+      const host = targetEl.closest('.input-spot-wrap') || targetEl;
+      host.classList.add('next-square-spot');
+    }
+
+    function updateNextActionBlink() {
+      document.querySelectorAll('.next-square-spot').forEach(function (el) {
+        el.classList.remove('next-square-spot');
+      });
+
+      if (mboState.isAnimating) return;
+
+      if (mboState.questionMode === 'user') {
+        const activeCount = getActiveTopInputCount();
+        for (let i = 1; i <= activeCount; i++) {
+          const inp = document.getElementById(`userNum${i}`);
+          if (inp && !inp.disabled && (inp.value || '').trim() === '') {
+            attachSquareSpot(inp);
+            return;
+          }
+        }
+      }
+
+      if (mboState.mainAreaCollapsed) {
+        const toggleBtn = document.getElementById('mainAreaToggleBtn');
+        if (toggleBtn) attachSquareSpot(toggleBtn);
+        return;
+      }
+
+      if (mboState.op === 'div') {
+        const divInp = document.getElementById('divQuotientInput');
+        const expectedStr = String(mboState.problems.div.ans);
+        if (divInp && divInp.value !== expectedStr) {
+          attachSquareSpot(divInp);
+        } else {
+          const chkBtn = document.getElementById('checkStepBtn');
+          if (chkBtn && !mboState.solvedOps.div) attachSquareSpot(chkBtn);
+        }
+        return;
+      }
+
+      const p = mboState.problems[mboState.op];
+      if (!p) return;
+      const expectedDigits = digits10(p.ans);
+      const expectedCarries = mboState.op === 'add' ? getExpectedCarriesAdd(p) : null;
+
+      const rowTags = ['top', 'bot'];
+      if (mboState.op === 'add') {
+        if (mboState.addRowCount >= 3) rowTags.push('third');
+        if (mboState.addRowCount >= 4) rowTags.push('fourth');
+        if (mboState.addRowCount >= 5) rowTags.push('fifth');
+        if (mboState.addRowCount >= 6) rowTags.push('sixth');
+      }
+
+      const firstNonZeroCol = expectedDigits.findIndex(function (d) { return d !== '0'; });
+      const highestActiveCol = firstNonZeroCol === -1 ? 9 : firstNonZeroCol;
+
+      for (let col = 9; col >= 0; col--) {
+        const pvEl = document.getElementById(`pv${col}`);
+        const pvVal = pvEl ? (pvEl.value || '').trim() : '';
+        const isColDone = pvVal === expectedDigits[col] && pvVal !== '';
+
+        if (!isColDone) {
+          if (col < highestActiveCol && expectedDigits[col] === '0' && pvVal === '') {
+            break;
+          }
+
+          for (let r = 0; r < rowTags.length; r++) {
+            const tag = rowTags[r];
+            const key = `${mboState.op}_${tag}_${col}`;
+            const td = document.querySelector(`.clickable-digit-cell[data-col="${col}"][data-row="${tag}"]`);
+            const dVal = td ? Number(td.getAttribute('data-digit') || '0') : 0;
+            if (!mboState.clickedDigitKeys[key] && dVal > 0 && td) {
+              attachSquareSpot(td);
+              return;
+            }
+          }
+
+          if (pvEl && !pvEl.disabled) {
+            attachSquareSpot(pvEl);
+          }
+          return;
+        }
+
+        if (mboState.op === 'add' && col > 0) {
+          const carryColIdx = col - 1;
+          const expCarry = expectedCarries[carryColIdx];
+          const crEl = document.getElementById(`carry${carryColIdx}`);
+          const crVal = crEl ? (crEl.value || '').trim() : '';
+          if (expCarry > 0 && (crVal === '' || Number(crVal) !== expCarry)) {
+            if (crEl && !crEl.disabled) {
+              attachSquareSpot(crEl);
+            }
+            return;
+          }
+        }
+      }
+
+      const chkBtn = document.getElementById('checkStepBtn');
+      if (chkBtn && !mboState.solvedOps[mboState.op]) {
+        attachSquareSpot(chkBtn);
+      }
+    }
+
+    function onPvInputMouseDown(event, colIdx, inputEl) {
+      if (isAnsBoxLockedBySingleChance(colIdx)) {
+        event.preventDefault();
+        showInstantError(t().usedOneChance(PLACE_META_10[colIdx].short));
+        return;
+      }
+      if (!isRightSideReadyForColumn(colIdx)) {
+        event.preventDefault();
+        const blocker = findFirstRightBlocker(colIdx);
+        showRightBlockWarning(blocker);
+      } else if (!areAllNonZeroDigitsClickedInColumn(colIdx)) {
+        event.preventDefault();
+        const pendingCell = findFirstUnclickedNonZeroCellInColumn(colIdx);
+        showUnclickedNonZeroWarning(colIdx, pendingCell);
+      } else if (inputEl) {
+        highlightActiveColumn(colIdx);
+      }
+    }
+
+    function onPvInputFocus(colIdx, inputEl) {
+      if (isAnsBoxLockedBySingleChance(colIdx)) {
+        if (inputEl) {
+          try { inputEl.blur(); } catch (e) {}
+        }
+        showInstantError(t().usedOneChance(PLACE_META_10[colIdx].short));
+        return;
+      }
+      if (!isRightSideReadyForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx);
+        showRightBlockWarning(blocker);
+        if (blocker && blocker.el && blocker.el !== inputEl && !blocker.el.disabled) {
+          try { blocker.el.focus(); } catch (e) {}
+        }
+        return;
+      }
+      if (!areAllNonZeroDigitsClickedInColumn(colIdx)) {
+        const pendingCell = findFirstUnclickedNonZeroCellInColumn(colIdx);
+        showUnclickedNonZeroWarning(colIdx, pendingCell);
+        if (inputEl) {
+          try { inputEl.blur(); } catch (e) {}
+        }
+        return;
+      }
+      highlightActiveColumn(colIdx);
+    }
+
+    function refreshExpandedSubDigits() {
+      const p = mboState.problems[mboState.op];
+      if (!p || mboState.op === 'div') return;
+      const d1 = digits10(p.n1);
+      const d2 = digits10(p.n2);
+      const d3 = digits10(p.n3 || 0);
+      const d4 = digits10(p.n4 || 0);
+      const d5 = digits10(p.n5 || 0);
+      const d6 = digits10(p.n6 || 0);
+
+      for (let idx = 0; idx < 10; idx++) {
+        const mult = PLACE_META_10[idx].mult;
+        const isReached = idx >= mboState.activeColIdx;
+
+        const s1 = document.getElementById(`expTop${idx}`);
+        const s2 = document.getElementById(`expBot${idx}`);
+        const s3 = document.getElementById(`expThird${idx}`);
+        const s4 = document.getElementById(`expFourth${idx}`);
+        const s5 = document.getElementById(`expFifth${idx}`);
+        const s6 = document.getElementById(`expSixth${idx}`);
+        if (s1) s1.textContent = isReached ? `(${Number(d1[idx]) * mult})` : '';
+        if (s2) s2.textContent = isReached ? `(${Number(d2[idx]) * mult})` : '';
+        if (s3) s3.textContent = isReached ? `(${Number(d3[idx]) * mult})` : '';
+        if (s4) s4.textContent = isReached ? `(${Number(d4[idx]) * mult})` : '';
+        if (s5) s5.textContent = isReached ? `(${Number(d5[idx]) * mult})` : '';
+        if (s6) s6.textContent = isReached ? `(${Number(d6[idx]) * mult})` : '';
+
+        const sc = document.getElementById(`expCarry${idx}`);
+        if (sc && idx < 9) {
+          const crEl = document.getElementById(`carry${idx}`);
+          const crVal = crEl && crEl.value !== '' ? Number(crEl.value) : 0;
+          sc.textContent = (isReached || crVal > 0) ? `(${crVal * mult})` : '';
+        }
+
+        const sa = document.getElementById(`expAns${idx}`);
+        if (sa) {
+          const pvEl = document.getElementById(`pv${idx}`);
+          const beadVal = mboState.beadsCounts[idx] || 0;
+          const pvVal = (pvEl && pvEl.value !== '') ? Number(pvEl.value) : beadVal;
+          sa.textContent = (isReached || (pvEl && pvEl.value !== '') || beadVal > 0) ? `(${pvVal * mult})` : '';
+        }
+      }
+    }
+
+
+
+
+
+
+<!-- Part 5 -->
+    function toggleVoiceDrawer() {
+      mboState.voiceDrawerOpen = !mboState.voiceDrawerOpen;
+      const body = document.getElementById('voiceDrawerBody');
+      const arrow = document.getElementById('voiceDrawerArrow');
+      if (body) body.classList.toggle('open', mboState.voiceDrawerOpen);
+      if (arrow) arrow.textContent = mboState.voiceDrawerOpen ? '▴' : '▾';
+    }
+
+    function toggleChecklistDrawer() {
+      mboState.checklistDrawerOpen = !mboState.checklistDrawerOpen;
+      const body = document.getElementById('checklistDrawerBody');
+      const arrow = document.getElementById('checklistDrawerArrow');
+      if (body) body.classList.toggle('open', mboState.checklistDrawerOpen);
+      if (arrow) arrow.textContent = mboState.checklistDrawerOpen ? '▴' : '▾';
+    }
+
+    function newProblem() {
+      const u = t();
+      setQuestionInputMode('computer');
+      document.getElementById('mboFeedback').style.color = '#fde68a';
+      document.getElementById('mboFeedback').textContent = u.newSumMsg;
+      updateScoreLabel();
+    }
+
+    function selectOperation(opName) {
+      mboState.op = opName;
+      document.querySelectorAll('.op-tab').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.op === opName);
+      });
+      syncTopNumberBoxesFromMode();
+      renderOperation();
+    }
+
+    function digits10(num) {
+      const s = String(Math.abs(Math.trunc(num))).padStart(10, '0').slice(-10);
+      return s.split('');
+    }
+
+    function getFirstNonZeroDigitIndex(digitsArr) {
+      const idx = digitsArr.findIndex(function (d) { return d !== '0'; });
+      return idx === -1 ? 9 : idx;
+    }
+
+    function getExpectedCarriesAdd(pObj) {
+      const terms = getActiveTermsAdd(pObj);
+      const digitRows = terms.map(function (v) { return digits10(v); });
+
+      const carriesAbove = Array(9).fill(0);
+      let carryFromRight = 0;
+      for (let i = 9; i >= 0; i--) {
+        let sum = carryFromRight;
+        for (let r = 0; r < digitRows.length; r++) {
+          sum += Number(digitRows[r][i]);
+        }
+        const carryOut = Math.floor(sum / 10);
+        if (i > 0) {
+          carriesAbove[i - 1] = carryOut;
+        }
+        carryFromRight = carryOut;
+      }
+      return carriesAbove;
+    }
+
+    function validateCarryAtIndex(colIdx, inputEl) {
+      const u = t();
+      if (isCarryBoxLockedBySingleChance(colIdx)) {
+        inputEl.value = mboState.usedCarryBoxes[getCarryBoxLockKey(colIdx)] || '';
+        inputEl.disabled = true;
+        inputEl.classList.add('locked-col');
+        showInstantError(u.usedOneChance(`C ${PLACE_META_10[colIdx].short}`));
+        updateNextActionBlink();
+        return;
+      }
+
+      const p = mboState.problems.add;
+      const expectedCarries = getExpectedCarriesAdd(p);
+      const val = (inputEl.value || '').replace(/[^0-9]/g, '').slice(-1);
+      inputEl.value = val;
+      inputEl.classList.remove('error-blink', 'ok-carry', 'wrong-carry');
+
+      if (!isCarryBoxEnabledForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx + 1);
+        inputEl.value = '';
+        showRightBlockWarning(blocker || {
+          type: 'pv',
+          colIdx: colIdx + 1,
+          short: PLACE_META_10[colIdx + 1].short,
+          el: document.getElementById(`pv${colIdx + 1}`)
+        });
+        syncColumnLockState();
+        updateNextActionBlink();
+        return;
+      }
+
+      if (!val) {
+        syncCarryBeadsAtIndex(colIdx, 0, inputEl);
+        highlightActiveColumn(colIdx);
+        clearInstantErrorIfNoBlinks();
+        updateNextActionBlink();
+        return;
+      }
+
+      mboState.usedCarryBoxes[getCarryBoxLockKey(colIdx)] = val;
+      inputEl.disabled = true;
+      inputEl.classList.add('locked-col');
+
+      const expandedCarryVal = Number(val) * PLACE_META_10[colIdx].mult;
+      highlightActiveColumn(colIdx);
+      if (Number(val) !== expectedCarries[colIdx]) {
+        inputEl.classList.add('wrong-carry', 'error-blink');
+        showInstantError(u.carryErr(PLACE_META_10[colIdx].short, val, expandedCarryVal));
+        updateNextActionBlink();
+      } else {
+        inputEl.classList.add('ok-carry');
+        clearInstantErrorIfNoBlinks();
+        syncCarryBeadsAtIndex(colIdx, Number(val), inputEl);
+        updateNextActionBlink();
+      }
+    }
+
+    function showInstantError(message) {
+      const fb = document.getElementById('mboFeedback');
+      fb.innerHTML = `<span class="instant-err-banner">⚠ ${message}</span>`;
+    }
+
+    function clearInstantErrorIfNoBlinks() {
+      const u = t();
+      const anyBlink = document.querySelector('#placeValueArea .error-blink');
+      if (!anyBlink) {
+        const fb = document.getElementById('mboFeedback');
+        fb.style.color = '#4ade80';
+        fb.textContent = u.okMsg;
+      }
+    }
+
+    function validateDigitAtIndex(colIdx, inputEl, skipBeadSync) {
+      const u = t();
+      if (isAnsBoxLockedBySingleChance(colIdx)) {
+        inputEl.value = mboState.usedAnsBoxes[getAnsBoxLockKey(colIdx)] || '';
+        inputEl.disabled = true;
+        inputEl.classList.add('locked-col');
+        showInstantError(u.usedOneChance(PLACE_META_10[colIdx].short));
+        updateNextActionBlink();
+        return;
+      }
+
+      const p = mboState.problems[mboState.op];
+      const expectedStr = digits10(p.ans)[colIdx];
+      const val = (inputEl.value || '').replace(/[^0-9]/g, '').slice(-1);
+      inputEl.value = val;
+      inputEl.classList.remove('error-blink', 'ok-cell', 'wrong-cell');
+
+      if (!isRightSideReadyForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx);
+        inputEl.value = '';
+        showRightBlockWarning(blocker);
+        syncColumnLockState();
+        return;
+      }
+
+      if (!areAllNonZeroDigitsClickedInColumn(colIdx)) {
+        const pendingCell = findFirstUnclickedNonZeroCellInColumn(colIdx);
+        inputEl.value = '';
+        showUnclickedNonZeroWarning(colIdx, pendingCell);
+        syncColumnLockState();
+        return;
+      }
+
+      if (!skipBeadSync) {
+        const hasExistingBeads = (mboState.beadsCounts[colIdx] || 0) > 0 || (mboState.carryBeadsCounts[colIdx] || 0) > 0;
+        if (!hasExistingBeads) {
+          mboState.beadsCounts[colIdx] = val ? Number(val) : 0;
+          buildBeadsStand();
+        }
+      }
+
+      if (!val) {
+        highlightActiveColumn(colIdx);
+        clearInstantErrorIfNoBlinks();
+        return;
+      }
+
+      mboState.usedAnsBoxes[getAnsBoxLockKey(colIdx)] = val;
+      inputEl.disabled = true;
+      inputEl.classList.add('locked-col');
+
+      highlightActiveColumn(colIdx);
+      if (val !== expectedStr) {
+        inputEl.classList.add('wrong-cell', 'error-blink');
+        showInstantError(u.digitErr(PLACE_META_10[colIdx].short, val, Number(val) * PLACE_META_10[colIdx].mult));
+      } else {
+        inputEl.classList.add('ok-cell');
+        clearInstantErrorIfNoBlinks();
+      }
+      syncColumnLockState();
+      updateNextActionBlink();
+    }
+
+    function renderQuestionCells(digitsArr, rowTag, expPrefix) {
+      const startIdx = getFirstNonZeroDigitIndex(digitsArr);
+      return digitsArr.map(function (dg, idx) {
+        if (idx < startIdx) {
+          return `<td class="prefix-zero-blank" data-col="${idx}" data-row="${rowTag}" data-digit="0"></td>`;
+        }
+        const key = `${mboState.op}_${rowTag}_${idx}`;
+        const addedCls = mboState.clickedDigitKeys[key] ? ' digit-added' : '';
+        return `<td class="clickable-digit-cell${addedCls}" data-col="${idx}" data-row="${rowTag}" data-digit="${Number(dg)}" onclick="onCalculationDigitClick(this, ${idx}, ${Number(dg)}, '${rowTag}');">${dg}<span class="exp-sub" id="${expPrefix}${idx}"></span></td>`;
+      }).join('');
+    }
+
+    function renderOperation() {
+      const p = mboState.problems[mboState.op];
+      buildProblemText(mboState.op, p);
+      syncPromptVisibility();
+      document.getElementById('mboPrompt').innerHTML = getPromptInstructionHtml(p);
+
+      const area = document.getElementById('placeValueArea');
+      if (mboState.op === 'div') {
+        area.innerHTML = `
+          <div style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-family:ui-monospace,monospace;font-size:1.22rem;font-weight:900;color:#fde68a;">
+              ${p.n1} ÷ ${p.n2} =
+            </span>
+            <input type="text" id="divQuotientInput" class="pv-input" style="width:150px;" placeholder="÷ ?"
+              oninput="onDivInstantCheck(this)" />
+          </div>
+        `;
+        document.getElementById('mboFeedback').textContent = '';
+        updateNextActionBlink();
+        return;
+      }
+
+      const d1 = digits10(p.n1);
+      const d2 = digits10(p.n2);
+      const d3 = digits10(p.n3 || 0);
+      const d4 = digits10(p.n4 || 0);
+      const d5 = digits10(p.n5 || 0);
+      const d6 = digits10(p.n6 || 0);
+
+      const headerCells = PLACE_META_10.map(function (m, idx) {
+        return `<th style="cursor:pointer;" onclick="highlightActiveColumn(${idx});">${m.short}</th>`;
+      }).join('');
+
+      const carryCells = PLACE_META_10.map(function (m, idx) {
+        if (idx === 9) {
+          return `<td style="color:#64748b;font-size:0.7rem;">—</td>`;
+        }
+        return `<td><span class="input-spot-wrap"><input type="text" maxlength="1" class="carry-input" id="carry${idx}" onfocus="highlightActiveColumn(${idx});" oninput="validateCarryAtIndex(${idx}, this)" /></span><span class="exp-sub" id="expCarry${idx}"></span></td>`;
+      }).join('');
+
+      const carryRowHtml = mboState.op === 'add'
+        ? `<tr><td style="color:#fbbf24;font-size:0.74rem;">C</td>${carryCells}</tr>`
+        : '';
+
+      const n1Cells = renderQuestionCells(d1, 'top', 'expTop');
+      const n2Cells = renderQuestionCells(d2, 'bot', 'expBot');
+
+      const extraRowDefs = [
+        { countReq: 3, digits: d3, tag: 'third', exp: 'expThird' },
+        { countReq: 4, digits: d4, tag: 'fourth', exp: 'expFourth' },
+        { countReq: 5, digits: d5, tag: 'fifth', exp: 'expFifth' },
+        { countReq: 6, digits: d6, tag: 'sixth', exp: 'expSixth' }
+      ];
+
+      const addExtraRowsHtml = mboState.op === 'add'
+        ? extraRowDefs
+            .filter(function (rDef) { return mboState.addRowCount >= rDef.countReq; })
+            .map(function (rDef) {
+              return `<tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(rDef.digits, rDef.tag, rDef.exp)}</tr>`;
+            })
+            .join('')
+        : '';
+
+      const ansInputCells = digits10(p.ans).map(function (_, idx) {
+        return `<td><span class="input-spot-wrap"><input type="text" maxlength="1" class="pv-input" id="pv${idx}" onmousedown="onPvInputMouseDown(event, ${idx}, this)" onfocus="onPvInputFocus(${idx}, this)" oninput="validateDigitAtIndex(${idx}, this)" /></span><span class="exp-sub" id="expAns${idx}"></span></td>`;
+      }).join('');
+
+      area.innerHTML = `
+        <table class="pv-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              ${headerCells}
+            </tr>
+          </thead>
+          <tbody>
+            ${carryRowHtml}
+            <tr>
+              <td></td>
+              ${n1Cells}
+            </tr>
+            <tr>
+              <td style="color:#38bdf8;">${p.sym}</td>
+              ${n2Cells}
+            </tr>
+            ${addExtraRowsHtml}
+            <tr>
+              <td style="color:#4ade80;">=</td>
+              ${ansInputCells}
+            </tr>
+          </tbody>
+        </table>
+      `;
+      document.getElementById('mboFeedback').textContent = '';
+      highlightActiveColumn(mboState.activeColIdx);
+    }
+
+    function onDivInstantCheck(inp) {
+      const u = t();
+      const expectedStr = String(mboState.problems.div.ans);
+      const cleaned = (inp.value || '').replace(/[^0-9]/g, '');
+      inp.value = cleaned;
+      inp.classList.remove('error-blink', 'ok-cell', 'wrong-cell');
+      if (!cleaned) {
+        document.getElementById('mboFeedback').textContent = '';
+        updateNextActionBlink();
+        return;
+      }
+      if (!expectedStr.startsWith(cleaned)) {
+        inp.classList.add('wrong-cell', 'error-blink');
+        showInstantError(u.divErr(cleaned));
+      } else if (cleaned === expectedStr) {
+        inp.classList.add('ok-cell');
+        document.getElementById('mboFeedback').style.color = '#4ade80';
+        document.getElementById('mboFeedback').textContent = u.exactQMsg;
+      } else {
+        document.getElementById('mboFeedback').style.color = '#fde68a';
+        document.getElementById('mboFeedback').textContent = u.contTypeMsg;
+      }
+      updateNextActionBlink();
+    }
+
+    function clearCurrentInputs() {
+      if (mboState.op === 'div') {
+        const inp = document.getElementById('divQuotientInput');
+        if (inp) {
+          inp.value = '';
+          inp.classList.remove('error-blink', 'ok-cell', 'wrong-cell');
+        }
+      } else {
+        for (let i = 0; i < 10; i++) {
+          const pv = document.getElementById(`pv${i}`);
+          if (pv) {
+            pv.value = '';
+            pv.disabled = false;
+            pv.classList.remove('error-blink', 'ok-cell', 'wrong-cell', 'locked-col');
+          }
+          if (i < 9) {
+            const cr = document.getElementById(`carry${i}`);
+            if (cr) {
+              cr.value = '';
+              cr.disabled = false;
+              cr.classList.remove('error-blink', 'ok-carry', 'wrong-carry', 'locked-col');
+            }
+          }
+        }
+      }
+      mboState.beadsCounts = Array(10).fill(0);
+      mboState.carryBeadsCounts = Array(10).fill(0);
+      mboState.roundingRodIdx = -1;
+      mboState.roundingPhase = '';
+      mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
+      mboState.isAnimating = false;
+      mboState.activeColIdx = 9;
+      document.querySelectorAll('.clickable-digit-cell').forEach(function (cell) {
+        cell.classList.remove('digit-added', 'error-blink');
+      });
+      document.getElementById('mboFeedback').textContent = '';
+      highlightActiveColumn(mboState.activeColIdx);
+    }
+
+    function checkCurrentOperation() {
+      const u = t();
+      const p = mboState.problems[mboState.op];
+      buildProblemText(mboState.op, p);
+      let userVal = NaN;
+
+      if (mboState.op === 'div') {
+        userVal = Number(document.getElementById('divQuotientInput').value);
+      } else {
+        if (mboState.op === 'add') {
+          const expectedCarries = getExpectedCarriesAdd(p);
+          for (let c = 0; c < 9; c++) {
+            const crEl = document.getElementById(`carry${c}`);
+            const cVal = crEl ? (crEl.value || '') : '';
+            if (cVal && Number(cVal) !== expectedCarries[c]) {
+              if (crEl) crEl.classList.add('wrong-carry', 'error-blink');
+              highlightActiveColumn(c);
+              showInstantError(u.carryShortErr(PLACE_META_10[c].short));
+              mboState.solvedOps[mboState.op] = false;
+              updateScoreLabel();
+              return;
+            }
+          }
+        }
+
+        const combined = Array.from({ length: 10 }, function (_, i) {
+          const el = document.getElementById(`pv${i}`);
+          return el ? (el.value || '0') : '0';
+        }).join('');
+        userVal = Number(combined);
+
+        let firstWrongIdx = -1;
+        const expectedDigits = digits10(p.ans);
+        for (let i = 9; i >= 0; i--) {
+          const el = document.getElementById(`pv${i}`);
+          const typed = el ? (el.value || '') : '';
+          const isOptionalLeadingZero = typed === '' && expectedDigits[i] === '0' && userVal === p.ans;
+          if (typed !== expectedDigits[i] && !isOptionalLeadingZero) {
+            firstWrongIdx = i;
+            if (el) {
+              el.classList.remove('ok-cell');
+              el.classList.add('wrong-cell', 'error-blink');
+            }
+          }
+        }
+
+        if (firstWrongIdx >= 0 && userVal !== p.ans) {
+          highlightActiveColumn(firstWrongIdx);
+          showInstantError(u.colShortErr(PLACE_META_10[firstWrongIdx].short));
+          mboState.solvedOps[mboState.op] = false;
+          updateScoreLabel();
+          return;
+        }
+      }
+
+      if (!isNaN(userVal) && userVal === p.ans) {
+        mboState.solvedOps[mboState.op] = true;
+        document.getElementById('mboFeedback').style.color = '#4ade80';
+        document.getElementById('mboFeedback').textContent = `✓ ${p.ans}`;
+      } else {
+        mboState.solvedOps[mboState.op] = false;
+        showInstantError(u.checkBlinkMsg);
+      }
+      updateScoreLabel();
+      updateNextActionBlink();
+    }
+
+    function updateScoreLabel() {
+      const ops = ['add', 'sub', 'mul', 'div'];
+      const solvedCount = ops.filter(function (k) { return mboState.solvedOps[k] === true; }).length;
+      const pct = Math.round((solvedCount / ops.length) * 100);
+      document.getElementById('stepCounter').textContent = `${solvedCount}/4`;
+      document.getElementById('mboScoreLabel').textContent = `${pct}%`;
+      return pct;
+    }
+
+    function runTts() {
+      const p = mboState.problems[mboState.op];
+      const spokenText = mboState.lang === 'ta' ? p.ta : p.en;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(spokenText);
+        u.lang = mboState.lang === 'ta' ? 'ta-IN' : 'en-IN';
+        window.speechSynthesis.speak(u);
+      }
+      mboState.ttsCount++;
+      updateChecklistUI();
+    }
+
+    function runStt() {
+      const u = t();
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const out = document.getElementById('sttOutput');
+      if (!SpeechRec) {
+        mboState.sttCount++;
+        mboState.sttTexts.push('Manual-STT');
+        out.textContent = u.sttRecorded;
+        updateChecklistUI();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = mboState.lang === 'ta' ? 'ta-IN' : 'en-IN';
+      out.textContent = u.listening;
+      rec.onresult = function (e) {
+        const txt = e.results[0][0].transcript || '';
+        mboState.sttCount++;
+        mboState.sttTexts.push(txt);
+        out.textContent = `${u.heardPrefix} ${txt}`;
+        updateChecklistUI();
+      };
+      rec.onerror = function () {
+        mboState.sttCount++;
+        mboState.sttTexts.push('STT-Attempt');
+        out.textContent = u.sttCaptured;
+        updateChecklistUI();
+      };
+      rec.start();
+    }
+
+    async function toggleAudioRec() {
+      const u = t();
+      const btn = document.getElementById('recBtn');
+      const topBtn = document.getElementById('topRecBtn');
+      if (!mboState.isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mboState.audioChunks = [];
+          mboState.mediaRecorder = new MediaRecorder(stream);
+          mboState.mediaRecorder.ondataavailable = function (e) {
+            if (e.data && e.data.size > 0) mboState.audioChunks.push(e.data);
+          };
+          mboState.mediaRecorder.onstop = function () {
+            mboState.audioBlob = new Blob(mboState.audioChunks, { type: 'audio/webm' });
+            stream.getTracks().forEach(function (track) { track.stop(); });
+            updateChecklistUI();
+          };
+          mboState.mediaRecorder.start();
+          mboState.isRecording = true;
+          btn.textContent = u.recStop;
+          if (topBtn) topBtn.textContent = u.recStop;
+        } catch (err) {
+          mboState.audioBlob = new Blob(['audio-fallback'], { type: 'audio/webm' });
+          updateChecklistUI();
+        }
+      } else {
+        try { mboState.mediaRecorder.stop(); } catch (e) {}
+        mboState.isRecording = false;
+        btn.textContent = u.recStart;
+        if (topBtn) topBtn.textContent = u.recStart;
+      }
+    }
+
+    function updateChecklistUI() {
+      const ttsOk = mboState.ttsCount > 0;
+      const sttOk = mboState.sttCount > 0;
+      const recOk = Boolean(mboState.audioBlob);
+      const doneCount = (ttsOk ? 1 : 0) + (sttOk ? 1 : 0) + (recOk ? 1 : 0);
+
+      const sumEl = document.getElementById('checklistSummaryLabel');
+      if (sumEl) sumEl.textContent = `✓ ${doneCount}/3`;
+
+      document.getElementById('topTtsBtn').classList.toggle('done-voice', ttsOk);
+      document.getElementById('topSttBtn').classList.toggle('done-voice', sttOk);
+      document.getElementById('topRecBtn').classList.toggle('done-voice', recOk);
+
+      document.getElementById('chkTts').classList.toggle('done', ttsOk);
+      document.getElementById('chkTtsVal').textContent = ttsOk ? `${mboState.ttsCount}` : '0';
+
+      document.getElementById('chkStt').classList.toggle('done', sttOk);
+      document.getElementById('chkSttVal').textContent = sttOk ? `${mboState.sttCount}` : '0';
+
+      document.getElementById('chkRec').classList.toggle('done', recOk);
+      document.getElementById('chkRecVal').textContent = recOk ? '✓' : '0';
+    }
+
+    async function blobToBase64(blob) {
+      return await new Promise(function (resolve) {
+        const reader = new FileReader();
+        reader.onloadend = function () { resolve(String(reader.result || '')); };
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function formatElapsed() {
+      const sec = Math.max(1, Math.floor((Date.now() - mboState.startTime) / 1000));
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    async function submitMboResult() {
+      const u = t();
+      const pct = updateScoreLabel();
+      const isAdmin = mboCtx.stuId === MBO_CONFIG.ADMIN_CODE;
+
+      if (!isAdmin && pct < MBO_CONFIG.PASS_SCORE) {
+        alert(u.needAllOps(pct));
+        return;
+      }
+      if (mboState.ttsCount < 1 || mboState.sttCount < 1 || !mboState.audioBlob) {
+        alert(u.needVoice);
+        return;
+      }
+
+      document.getElementById('mboSubmitStatus').textContent = u.uploading;
+
+      let screenshotUrl = '';
+      let audioUrl = '';
+
+      try {
+        if (typeof html2canvas === 'function') {
+          const canvas = await html2canvas(document.getElementById('mboRoot'));
+          const shotRes = await fetch(MBO_CONFIG.GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadMedia',
+              fileName: `${mboCtx.stuId}_${MBO_CONFIG.GAME_CODE}_${MBO_CONFIG.LEVEL_CODE}_D${mboCtx.dayNo}_${Date.now()}.png`,
+              mimeType: 'image/png',
+              base64: canvas.toDataURL('image/png')
+            })
+          }).then(function (r) { return r.json(); });
+          if (shotRes && shotRes.ok) screenshotUrl = shotRes.url;
+        }
+
+        if (mboState.audioBlob) {
+          const b64 = await blobToBase64(mboState.audioBlob);
+          const audRes = await fetch(MBO_CONFIG.GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadMedia',
+              fileName: `${mboCtx.stuId}_${MBO_CONFIG.GAME_CODE}_${MBO_CONFIG.LEVEL_CODE}_D${mboCtx.dayNo}_${Date.now()}.webm`,
+              mimeType: 'audio/webm',
+              base64: b64
+            })
+          }).then(function (r) { return r.json(); });
+          if (audRes && audRes.ok) audioUrl = audRes.url;
+        }
+
+        await fetch(MBO_CONFIG.GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submitGameResult',
+            stuId: mboCtx.stuId,
+            shortCode: mboCtx.shortCode,
+            name: mboCtx.name,
+            std: mboCtx.std,
+            gameCode: MBO_CONFIG.GAME_CODE,
+            level: MBO_CONFIG.LEVEL_CODE,
+            dayNo: mboCtx.dayNo,
+            score: pct,
+            usedTime: formatElapsed(),
+            ttsCount: mboState.ttsCount,
+            sttCount: mboState.sttCount,
+            sttTexts: mboState.sttTexts.join(' | '),
+            audioUrl: audioUrl,
+            screenshotUrl: screenshotUrl
+          })
+        });
+      } catch (err) {
+        console.warn('Submit note:', err);
+      }
+
+      document.getElementById('mboSubmitStatus').textContent = u.submittedMsg(pct);
+      alert(u.submittedMsg(pct));
+    }
+
+    function goHome() {
+      window.location.href = 'index.html';
+    }
+
+    function toggleFs() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      } else {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+  </script>
+</body>
+</html>
