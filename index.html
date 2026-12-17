@@ -10,9 +10,9 @@
       --bg-main: #0b1120;
       --bg-card: #111827;
       --bg-panel: #1e293b;
-      --border: #334155;
+      --border: #475569;
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #cbd5e1;
       --sky: #38bdf8;
       --green: #22c55e;
       --amber: #f59e0b;
@@ -26,6 +26,8 @@
       padding: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      opacity: 1;
     }
 
     html, body {
@@ -34,6 +36,7 @@
       background: var(--bg-main);
       color: var(--text);
       overflow: hidden;
+      opacity: 1;
     }
 
     .shell {
@@ -41,170 +44,317 @@
       flex-direction: column;
       height: 100vh;
       width: 100vw;
-      padding: 3px 4px;
-      gap: 3px;
+      padding: 2px 4px;
+      gap: 2px;
       position: relative;
+      opacity: 1;
+    }
+
+    .school-marquee-bar {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      overflow: hidden;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      opacity: 1;
+    }
+
+    .school-marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      color: #fde047;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      animation: schoolScrollLeft 26s linear infinite;
+      opacity: 1;
+    }
+
+    .school-marquee-bar:hover .school-marquee-text {
+      animation-play-state: paused;
+    }
+
+    @keyframes schoolScrollLeft {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px 4px;
-      gap: 2px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      gap: 4px;
       flex-shrink: 0;
       flex-wrap: nowrap;
       overflow-x: auto;
+      opacity: 1;
     }
 
     .top-group {
       display: flex;
       align-items: center;
-      gap: 2px;
+      justify-content: flex-start;
+      gap: 4px;
       flex-wrap: nowrap;
-      flex: 1 1 auto;
-      min-width: 0;
+      width: 100%;
+      min-width: max-content;
+      opacity: 1;
     }
 
     .row-spinner-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 1px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 4px;
-      padding: 0 2px;
+      gap: 2px;
+      background: transparent;
+      border: none;
+      padding: 0;
       flex-shrink: 0;
+      opacity: 1;
     }
 
-    .row-spinner-label {
-      font-size: 0.66rem;
-      font-weight: 800;
-      color: #7dd3fc;
-      white-space: nowrap;
+    .spinner-step-btn {
+      width: 24px;
+      height: 28px;
+      border-radius: 4px;
+      border: 2.5px solid #38bdf8;
+      background: #172238;
+      color: #fde047;
+      font-family: ui-monospace, monospace;
+      font-size: 1rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      padding: 0;
+      opacity: 1;
+    }
+
+    .spinner-step-btn:active {
+      background: #0284c7;
+      color: #ffffff;
     }
 
     .row-spinner-input {
-      width: 30px;
-      height: 20px;
+      width: 34px;
+      height: 28px;
       background: #172238;
-      border: 1px solid #38bdf8;
-      border-radius: 3px;
+      border: 2.5px solid #38bdf8;
+      border-radius: 4px;
       color: #f8fafc;
       font-family: ui-monospace, monospace;
-      font-size: 0.7rem;
+      font-size: 0.95rem;
       font-weight: 900;
       text-align: center;
       outline: none;
+      opacity: 1;
+    }
+
+    .combo-select {
+      height: 28px;
+      background: #1e1b4b;
+      border: 2.5px solid #a78bfa;
+      border-radius: 6px;
+      color: #fde68a;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0 5px;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      max-width: 185px;
+      opacity: 1;
+    }
+
+    .combo-select.combo-hidden {
+      display: none !important;
+    }
+
+    .combo-select option {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 700;
     }
 
     .user-top-inputs {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
+      gap: 4px;
+      flex: 1 1 auto;
+      min-width: 0;
       position: relative;
+      opacity: 1;
+    }
+
+    .user-top-inputs .input-spot-wrap {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      opacity: 1;
+    }
+
+    .user-top-inputs .input-spot-wrap.slot-hidden {
+      display: none !important;
     }
 
     .top-num-input {
-      width: 48px;
-      height: 20px;
+      width: auto;
+      min-width: 28px;
+      height: 32px;
       background: #0f172a;
-      border: 1px solid #22c55e;
-      border-radius: 3px;
+      border: 4px solid #4ade80;
+      border-radius: 5px;
       color: #f8fafc;
       font-family: ui-monospace, monospace;
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 0 2px;
+      font-size: calc(0.92rem + 2px);
+      font-weight: 900;
+      padding: 0 6px;
       outline: none;
       position: relative;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.85);
+      opacity: 1;
     }
 
     .top-num-input:focus {
       border-color: #fde047;
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.35);
+    }
+
+    .top-num-input.top-box-blocked,
+    .top-num-input:disabled {
+      background: #1e293b;
+      border: 4px solid #cbd5e1;
+      color: #f8fafc;
+      cursor: not-allowed;
+      opacity: 1;
     }
 
     .top-instruction {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #e2e8f0;
-      background: #0f172a;
-      border: 1px solid #2b3b55;
-      border-radius: 5px;
-      padding: 1px 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 190px;
-      flex-shrink: 1;
+      display: none !important;
     }
 
-    .top-instruction.hidden-in-user {
-      display: none;
-    }
-
-    .op-tabs, .mode-tabs, .lang-tabs {
-      display: flex;
-      gap: 1px;
-      flex-wrap: nowrap;
-      flex-shrink: 0;
-    }
-
-    .op-tab, .mode-tab, .lang-tab {
-      background: #172238;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      padding: 2px 3px;
-      min-width: 18px;
-      border-radius: 4px;
-      font-size: 0.68rem;
+    .lang-toggle-btn {
+      background: #7c3aed;
+      border: 2.5px solid #a78bfa;
+      color: #ffffff;
+      padding: 3px 6px;
+      min-width: 30px;
+      min-height: 28px;
+      border-radius: 6px;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      line-height: 1.1;
-      text-align: center;
+      flex-shrink: 0;
+      opacity: 1;
     }
 
-    .op-tab.active {
+    .lang-toggle-btn.ta-lang {
+      background: #6d28d9;
+      border-color: #c4b5fd;
+    }
+
+    .numsys-toggle-btn {
+      background: #0f766e;
+      border: 2.5px solid #2dd4bf;
+      color: #ffffff;
+      padding: 3px 6px;
+      min-width: 36px;
+      min-height: 28px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      opacity: 1;
+    }
+
+    .numsys-toggle-btn.intl-sys {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+    }
+
+    .op-select {
+      height: 28px;
       background: #0284c7;
-      border-color: #38bdf8;
-      color: #fff;
+      border: 2.5px solid #38bdf8;
+      border-radius: 6px;
+      color: #ffffff;
+      font-family: ui-monospace, monospace;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 0 4px;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      opacity: 1;
     }
 
-    .mode-tab.active {
+    .op-select option {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 800;
+    }
+
+    .mode-toggle-btn {
       background: #15803d;
-      border-color: #22c55e;
-      color: #fff;
+      border: 2.5px solid #22c55e;
+      color: #ffffff;
+      padding: 3px 6px;
+      min-height: 28px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      opacity: 1;
     }
 
-    .lang-tab.active {
-      background: #7c3aed;
-      border-color: #a78bfa;
-      color: #fff;
+    .mode-toggle-btn.user-mode {
+      background: #0369a1;
+      border-color: #38bdf8;
     }
 
     .btn {
       background: var(--bg-panel);
-      border: 1px solid var(--border);
+      border: 2.5px solid var(--border);
       color: var(--text);
-      padding: 2px 3px;
-      min-width: 20px;
-      border-radius: 4px;
-      font-size: 0.68rem;
+      padding: 3px 5px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 6px;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       white-space: nowrap;
-      line-height: 1.1;
+      line-height: 1.15;
       flex-shrink: 0;
       position: relative;
+      opacity: 1;
     }
 
     .btn:hover {
@@ -225,9 +375,10 @@
     .workspace {
       display: grid;
       grid-template-columns: 1fr 20px 146px;
-      gap: 4px;
+      gap: 2px;
       flex: 1;
       min-height: 0;
+      opacity: 1;
     }
 
     .workspace.right-collapsed {
@@ -258,13 +409,14 @@
       align-items: center;
       justify-content: center;
       min-height: 0;
+      opacity: 1;
     }
 
     .mid-collapse-btn {
       width: 18px;
       height: 58px;
       border-radius: 6px;
-      border: 1px solid #38bdf8;
+      border: 2.5px solid #38bdf8;
       background: #172238;
       color: #7dd3fc;
       font-size: 0.85rem;
@@ -274,6 +426,7 @@
       align-items: center;
       justify-content: center;
       padding: 0;
+      opacity: 1;
     }
 
     .mid-collapse-btn:hover {
@@ -282,25 +435,27 @@
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 6px;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
       display: flex;
       flex-direction: column;
       gap: 3px;
       min-height: 0;
       overflow-y: auto;
+      opacity: 1;
     }
 
     .aligned-calc-wrap {
       width: 100%;
       overflow-x: auto;
+      opacity: 1;
     }
 
     .aligned-calc-inner {
       min-width: 560px;
       width: 100%;
+      opacity: 1;
     }
 
     .pv-table {
@@ -310,6 +465,7 @@
       font-family: ui-monospace, monospace;
       font-size: 1.22rem;
       font-weight: 900;
+      opacity: 1;
     }
 
     .pv-table th:first-child,
@@ -318,10 +474,11 @@
     }
 
     .pv-table th, .pv-table td {
-      border: 1px solid #334155;
+      border: 3px solid #475569;
       padding: 2px 1px;
       text-align: center;
       position: relative;
+      opacity: 1;
     }
 
     .pv-table th {
@@ -332,8 +489,118 @@
 
     .pv-table th.active-col-hdr,
     .pv-table td.active-col-cell {
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.22);
       border-color: #38bdf8;
+    }
+
+    .ans-row-td {
+      padding-top: 10px !important;
+      padding-bottom: 4px !important;
+      overflow: visible !important;
+    }
+
+    .ans-junction-comma-box {
+      position: absolute;
+      top: -11px;
+      right: -11px;
+      width: 20px;
+      height: 20px;
+      background: #172554;
+      border: 2.5px solid #fde047;
+      border-radius: 4px;
+      color: #fde047;
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 15px;
+      text-align: center;
+      padding: 0;
+      outline: none;
+      z-index: 15;
+      opacity: 1;
+    }
+
+    .ans-junction-comma-box:focus {
+      background: #1d4ed8;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .combo-prep-panel {
+      margin-bottom: 4px;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 1;
+    }
+
+    .combo-prep-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fde68a;
+      opacity: 1;
+    }
+
+    .combo-prep-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      opacity: 1;
+    }
+
+    .combo-box-card {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1 0 auto;
+      opacity: 1;
+    }
+
+    .combo-prep-input {
+      width: auto;
+      min-width: 56px;
+      height: 30px;
+      background: #0b1120;
+      border: 3px solid #38bdf8;
+      border-radius: 4px;
+      color: #f8fafc;
+      font-family: ui-monospace, monospace;
+      font-size: 0.94rem;
+      font-weight: 900;
+      padding: 0 6px;
+      text-align: center;
+      outline: none;
+      opacity: 1;
+    }
+
+    .combo-prep-input.combo-fixed {
+      background: #1e293b;
+      border: 3px solid #f59e0b;
+      color: #fde047;
+      cursor: default;
+    }
+
+    .combo-prep-input.combo-ok {
+      border: 3px solid #22c55e;
+      background: rgba(21, 128, 61, 0.3);
+      color: #86efac;
+    }
+
+    .combo-prep-input.combo-err {
+      border: 3px solid #f43f5e;
+      background: rgba(190, 18, 60, 0.3);
+      color: #fda4af;
     }
 
     .clickable-digit-cell {
@@ -343,6 +610,7 @@
       user-select: none;
       transition: background 0.2s ease;
       position: relative;
+      opacity: 1;
     }
 
     .clickable-digit-cell:hover {
@@ -367,8 +635,8 @@
     }
 
     .prefix-zero-blank {
-      opacity: 1;
-      filter: none;
+      opacity: 1 !important;
+      filter: none !important;
       cursor: default;
     }
 
@@ -378,6 +646,7 @@
       font-weight: 800;
       color: #fcd34d;
       line-height: 1;
+      opacity: 1;
     }
 
     .input-spot-wrap {
@@ -385,6 +654,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      opacity: 1;
     }
 
     .carry-input {
@@ -395,10 +665,11 @@
       font-size: 0.86rem;
       font-weight: 900;
       background: #1e293b;
-      border: 1.5px dashed #f59e0b;
+      border: 2.5px dashed #f59e0b;
       color: #fde68a;
       border-radius: 3px;
       outline: none;
+      opacity: 1;
     }
 
     .carry-input:focus {
@@ -409,17 +680,17 @@
     .carry-input.ok-carry,
     .carry-input.ok-carry.locked-col {
       background: #15803d !important;
-      border-color: #4ade80 !important;
-      border-style: solid !important;
+      border: 3px solid #4ade80 !important;
       color: #ffffff !important;
+      opacity: 1 !important;
     }
 
     .carry-input.wrong-carry,
     .carry-input.wrong-carry.locked-col {
       background: #dc2626 !important;
-      border-color: #fca5a5 !important;
-      border-style: solid !important;
+      border: 3px solid #fca5a5 !important;
       color: #ffffff !important;
+      opacity: 1 !important;
     }
 
     .pv-input {
@@ -430,10 +701,11 @@
       font-size: 1.22rem;
       font-weight: 900;
       background: #0b1120;
-      border: 1.5px solid #475569;
+      border: 3px solid #64748b;
       color: #f8fafc;
       border-radius: 4px;
       outline: none;
+      opacity: 1;
     }
 
     .pv-input:focus {
@@ -446,22 +718,24 @@
       filter: none !important;
       cursor: not-allowed;
       background: #0b1120;
-      border-color: #475569;
+      border: 3px solid #64748b;
       color: #f8fafc;
     }
 
     .pv-input.ok-cell,
     .pv-input.ok-cell.locked-col {
       background: #15803d !important;
-      border-color: #4ade80 !important;
+      border: 3px solid #4ade80 !important;
       color: #ffffff !important;
+      opacity: 1 !important;
     }
 
     .pv-input.wrong-cell,
     .pv-input.wrong-cell.locked-col {
       background: #dc2626 !important;
-      border-color: #fca5a5 !important;
+      border: 3px solid #fca5a5 !important;
       color: #ffffff !important;
+      opacity: 1 !important;
     }
 
     @keyframes errorBlinkAnim {
@@ -481,18 +755,17 @@
 
     .error-blink {
       animation: errorBlinkAnim 0.55s infinite ease-in-out !important;
+      opacity: 1 !important;
     }
 
     @keyframes squareSpotBlinkAnim {
       0%, 100% {
-        opacity: 1;
         transform: scale(1);
         background-color: #fde047;
         border-color: #ffffff;
         box-shadow: 0 0 7px 2px rgba(250, 204, 21, 0.95);
       }
       50% {
-        opacity: 0.25;
         transform: scale(0.78);
         background-color: #38bdf8;
         border-color: #fde047;
@@ -503,6 +776,7 @@
     .next-square-spot {
       position: relative !important;
       z-index: 6;
+      opacity: 1 !important;
     }
 
     .next-square-spot::after {
@@ -514,7 +788,7 @@
       height: 7px;
       border-radius: 1.5px;
       background-color: #fde047;
-      border: 1px solid #ffffff;
+      border: 1.5px solid #ffffff;
       pointer-events: none;
       z-index: 20;
       animation: squareSpotBlinkAnim 0.8s infinite ease-in-out;
@@ -522,22 +796,23 @@
 
     .instant-err-banner {
       background: #991b1b;
-      border: 1px solid #f87171;
+      border: 2.5px solid #f87171;
       color: #ffffff;
-      border-radius: 4px;
-      padding: 1px 4px;
-      font-size: 0.68rem;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.92rem;
       font-weight: 800;
       white-space: nowrap;
+      opacity: 1;
     }
 
     .beads-stand {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 7px;
+      background: transparent;
+      border: none;
       padding: 2px 0;
       display: flex;
       flex-direction: column;
+      opacity: 1;
     }
 
     .beads-rods {
@@ -548,9 +823,9 @@
       min-height: 114px;
       padding: 2px 0;
       background: #090e1a;
-      border-radius: 5px;
-      border: 1px solid #1e293b;
+      border: none;
       overflow: visible;
+      opacity: 1;
     }
 
     .beads-spacer-col {
@@ -561,7 +836,8 @@
       font-size: 0.78rem;
       font-weight: 900;
       color: #7dd3fc;
-      border-right: 1px solid #1e293b;
+      border-right: 2.5px solid #334155;
+      opacity: 1;
     }
 
     .bead-rod {
@@ -572,10 +848,11 @@
       height: 100%;
       position: relative;
       border-top: 3px dashed #94a3b8;
-      border-bottom: 2px solid #475569;
-      border-right: 1px solid rgba(51, 65, 85, 0.55);
+      border-bottom: 3px solid #64748b;
+      border-right: 2.5px solid #475569;
       padding: 1px 1px;
       overflow: visible;
+      opacity: 1;
     }
 
     .bead-rod:last-child {
@@ -593,6 +870,7 @@
       align-items: center;
       gap: 0px;
       min-height: 20px;
+      opacity: 1;
     }
 
     .rod-stack {
@@ -606,6 +884,7 @@
       padding-bottom: 1px;
       overflow: visible;
       position: relative;
+      opacity: 1;
     }
 
     .ten-rect-overlay {
@@ -615,16 +894,16 @@
       width: 38px;
       border-radius: 6px;
       background: rgba(56, 189, 248, 0.22);
-      border: 2px solid #7dd3fc;
+      border: 2.5px solid #7dd3fc;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
       pointer-events: none;
       z-index: 9;
-      transition: height 6s linear, opacity 0.4s ease;
+      transition: height 6s linear;
+      opacity: 1;
     }
 
     .ten-rect-overlay.shrinking {
       height: 10px !important;
-      opacity: 0.45;
     }
 
     .bead-pill {
@@ -632,14 +911,14 @@
       height: 6px;
       border-radius: 999px;
       background: #334155;
-      border: 1px solid #64748b;
+      border: 1.5px solid #64748b;
       cursor: pointer;
       position: relative;
       transition: transform 0.28s ease,
                   background 0s linear,
                   border-color 0s linear,
-                  box-shadow 0s linear,
-                  opacity 0.25s linear;
+                  box-shadow 0s linear;
+      opacity: 1;
     }
 
     .bead-pill.active {
@@ -657,7 +936,7 @@
       height: 6px;
       border-radius: 999px;
       background: linear-gradient(90deg, #38bdf8, #818cf8);
-      border: 1px solid #e0e7ff;
+      border: 1.5px solid #e0e7ff;
       box-shadow: 0 0 6px rgba(129, 140, 248, 0.7);
     }
 
@@ -691,13 +970,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      opacity: 1;
     }
 
     .rod-label {
       font-family: ui-monospace, monospace;
       font-size: 0.64rem;
       font-weight: 800;
-      color: #94a3b8;
+      color: #cbd5e1;
+      opacity: 1;
     }
 
     .rod-count {
@@ -706,6 +987,7 @@
       font-weight: 900;
       color: #fde68a;
       line-height: 1.1;
+      opacity: 1;
     }
 
     .rod-carry-tag {
@@ -714,6 +996,7 @@
       font-weight: 800;
       color: #fbbf24;
       line-height: 1.05;
+      opacity: 1;
     }
 
     .flying-bead {
@@ -722,10 +1005,11 @@
       height: 10px;
       border-radius: 999px;
       background: linear-gradient(90deg, #38bdf8, #22c55e);
-      border: 1px solid #e0f2fe;
+      border: 2px solid #e0f2fe;
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
       pointer-events: none;
       z-index: 9999;
+      opacity: 1;
     }
 
     .flying-bead.carry-fly {
@@ -737,16 +1021,17 @@
     .right-drawer-card {
       align-items: stretch;
       justify-content: flex-start;
+      opacity: 1;
     }
 
     .voice-drawer-body {
       display: none;
       flex-direction: column;
       gap: 4px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 5px;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      opacity: 1;
     }
 
     .voice-drawer-body.open {
@@ -759,6 +1044,7 @@
       gap: 3px;
       font-size: 0.76rem;
       font-weight: 800;
+      opacity: 1;
     }
 
     .checklist-drawer-body.open {
@@ -773,7 +1059,8 @@
       padding: 3px 5px;
       border-radius: 5px;
       background: #172238;
-      border: 1px solid #334155;
+      border: 2.5px solid #475569;
+      opacity: 1;
     }
 
     .chk-item.done {
@@ -792,59 +1079,69 @@
 <!-- Part 2 -->
 <body>
   <div class="shell" id="mboRoot">
+    <div class="school-marquee-bar">
+      <div class="school-marquee-text">
+        ஊராட்சி ஒன்றியத் தொடக்கப் பள்ளி, அஞ்சலம் மேலூர்-621 208, தாத்தையங்கார்பேட்டை ஒன்றியம், முசிறி வட்டம், திருச்சி மாவட்டம், தமிழ்நாடு, இந்தியா தங்களை அன்புடன் வரவேற்கிறது!  Whatsapp: +917010459876
+      </div>
+    </div>
+
     <div class="top-bar">
       <div class="top-group">
-        <div class="lang-tabs">
-          <button type="button" class="lang-tab active" id="langEnBtn" onclick="setUiLanguage('en')" title="English">EN</button>
-          <button type="button" class="lang-tab" id="langTaBtn" onclick="setUiLanguage('ta')" title="Tamil">த</button>
-        </div>
-
-        <button type="button" class="btn btn-sky" id="topTtsBtn" onclick="runTts()" title="TTS">🔊</button>
-        <button type="button" class="btn btn-amber" id="topSttBtn" onclick="runStt()" title="STT">🎤</button>
-        <button type="button" class="btn btn-rose" id="topRecBtn" onclick="toggleAudioRec()" title="Audio">⏺</button>
-
-        <div class="row-spinner-wrap" id="rowSpinnerWrap" title="Rows (2-6)">
-          <span class="row-spinner-label">≡</span>
-          <input type="number" min="2" max="6" step="1" value="6" id="rowCountSpinner" class="row-spinner-input"
-            onchange="setAddRowCount(this.value)" oninput="setAddRowCount(this.value)" />
-        </div>
-
-        <div class="user-top-inputs" id="userTopInputs">
-          <span class="input-spot-wrap"><input type="text" id="userNum1" class="top-num-input" placeholder="N1" oninput="onTopUserNumbersChange()" /></span>
-          <span class="input-spot-wrap"><input type="text" id="userNum2" class="top-num-input" placeholder="N2" oninput="onTopUserNumbersChange()" /></span>
-          <span class="input-spot-wrap"><input type="text" id="userNum3" class="top-num-input" placeholder="N3" oninput="onTopUserNumbersChange()" /></span>
-          <span class="input-spot-wrap"><input type="text" id="userNum4" class="top-num-input" placeholder="N4" oninput="onTopUserNumbersChange()" /></span>
-          <span class="input-spot-wrap"><input type="text" id="userNum5" class="top-num-input" placeholder="N5" oninput="onTopUserNumbersChange()" /></span>
-          <span class="input-spot-wrap"><input type="text" id="userNum6" class="top-num-input" placeholder="N6" oninput="onTopUserNumbersChange()" /></span>
-          <button type="button" class="btn btn-sky" id="mainAreaToggleBtn" onclick="toggleMainCalcArea()" title="Expand / Collapse Beads &amp; Calculation Area">▸</button>
-        </div>
-
-        <button type="button" class="btn btn-green" id="checkStepBtn" onclick="checkCurrentOperation()" title="Check">✓</button>
-        <button type="button" class="btn" id="clearBtn" onclick="clearCurrentInputs()" title="Clear">↺</button>
-        <button type="button" class="btn" id="resetBeadsBtn" onclick="resetBeadsStand()" title="Reset Beads">🧮↺</button>
-
-        <span class="top-instruction" id="mboPrompt">...</span>
-        <span id="stepCounter" style="font-size:0.68rem;font-weight:800;color:#94a3b8;flex-shrink:0;">0/4</span>
-        <span id="mboScoreLabel" style="font-size:0.68rem;font-weight:800;color:#fde68a;flex-shrink:0;">0%</span>
-        <span id="mboFeedback" style="font-size:0.68rem;font-weight:800;color:#fde68a;flex-shrink:0;"></span>
-
-        <div class="op-tabs">
-          <button type="button" class="op-tab active" data-op="add" onclick="selectOperation('add')" title="+">+</button>
-          <button type="button" class="op-tab" data-op="sub" onclick="selectOperation('sub')" title="-">−</button>
-          <button type="button" class="op-tab" data-op="mul" onclick="selectOperation('mul')" title="x">×</button>
-          <button type="button" class="op-tab" data-op="div" onclick="selectOperation('div')" title="/">÷</button>
-        </div>
-
-        <div class="mode-tabs">
-          <button type="button" class="mode-tab active" id="modeCompBtn" onclick="setQuestionInputMode('computer')" title="Computer">💻</button>
-          <button type="button" class="mode-tab" id="modeUserBtn" onclick="setQuestionInputMode('user')" title="User">✍️</button>
-        </div>
-
-        <button type="button" class="btn btn-amber" id="newBtn" onclick="newProblem()" title="New">🎲</button>
         <button type="button" class="btn" id="homeBtn" onclick="goHome()" title="Home">🏠</button>
         <button type="button" class="btn" id="fsBtn" onclick="toggleFs()" title="Fullscreen">⛶</button>
-        <span id="mboSubmitStatus" style="font-size:0.66rem;font-weight:800;color:#cbd5e1;flex-shrink:0;"></span>
-        <button type="button" class="btn btn-green" id="submitBtn" onclick="submitMboResult()" title="Submit">✔</button>
+
+        <button type="button" class="lang-toggle-btn" id="langToggleBtn" onclick="toggleUiLanguage()" title="Toggle Language">EN</button>
+
+        <button type="button" class="numsys-toggle-btn" id="numSysToggleBtn" onclick="toggleNumberSystem()" title="Indian / UN Number System">IN</button>
+
+        <div class="row-spinner-wrap" id="rowSpinnerWrap" title="Rows (2-9)">
+          <button type="button" class="spinner-step-btn" id="rowDecBtn" onclick="stepAddRowCount(-1)" aria-label="Decrease rows">−</button>
+          <input type="number" min="2" max="9" step="1" value="6" id="rowCountSpinner" class="row-spinner-input"
+            onchange="setAddRowCount(this.value)" oninput="setAddRowCount(this.value)" onblur="setAddRowCount(this.value)" />
+          <button type="button" class="spinner-step-btn" id="rowIncBtn" onclick="stepAddRowCount(1)" aria-label="Increase rows">+</button>
+        </div>
+
+        <select id="comboSelect" class="combo-select combo-hidden" onchange="onComboSelectChange(this.value)" title="Addition Combination">
+          <option value="random" selected>குலுக்கல்</option>
+          <option value="prev">முன்னி</option>
+          <option value="next">தொடரி</option>
+          <option value="asc">ஏறுவரிசை</option>
+          <option value="desc">இறங்குவரிசை</option>
+          <option value="missing">விடுபட்ட எண்</option>
+          <option value="odd">ஒற்றை எண்</option>
+          <option value="even">இரட்டை எண்</option>
+          <option value="prime">பகா எண்</option>
+          <option value="pattern">அமைப்பு</option>
+        </select>
+
+        <div class="user-top-inputs" id="userTopInputs">
+          <span class="input-spot-wrap" data-slot="1"><input type="text" id="userNum1" class="top-num-input" placeholder="1" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap" data-slot="2"><input type="text" id="userNum2" class="top-num-input" placeholder="2" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap slot-hidden" data-slot="3"><input type="text" id="userNum3" class="top-num-input" placeholder="3" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap slot-hidden" data-slot="4"><input type="text" id="userNum4" class="top-num-input" placeholder="4" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap slot-hidden" data-slot="5"><input type="text" id="userNum5" class="top-num-input" placeholder="5" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap slot-hidden" data-slot="6"><input type="text" id="userNum6" class="top-num-input" placeholder="6" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap slot-hidden" data-slot="7"><input type="text" id="userNum7" class="top-num-input" placeholder="7" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap slot-hidden" data-slot="8"><input type="text" id="userNum8" class="top-num-input" placeholder="8" oninput="onTopUserNumbersChange()" /></span>
+          <span class="input-spot-wrap slot-hidden" data-slot="9"><input type="text" id="userNum9" class="top-num-input" placeholder="9" oninput="onTopUserNumbersChange()" /></span>
+          <button type="button" class="btn btn-sky" id="mainAreaToggleBtn" onclick="toggleMainCalcArea()" title="Expand / Collapse">▸</button>
+        </div>
+
+        <button type="button" class="btn" id="clearBtn" onclick="clearCurrentInputs()" title="Clear">↺</button>
+
+        <span class="top-instruction" id="mboPrompt"></span>
+        <span id="mboFeedback" style="font-size:0.92rem;font-weight:800;color:#fde68a;flex-shrink:0;"></span>
+
+        <select id="opSelect" class="op-select" onchange="selectOperation(this.value)" title="Operation">
+          <option value="add" selected>+</option>
+          <option value="sub">−</option>
+          <option value="mul">×</option>
+          <option value="div">÷</option>
+        </select>
+
+        <button type="button" class="mode-toggle-btn" id="modeToggleBtn" onclick="toggleQuestionInputMode()" title="Toggle Input Mode">💻</button>
+
+        <button type="button" class="btn btn-amber" id="newBtn" onclick="newProblem()" title="New">🎲</button>
       </div>
     </div>
 
@@ -852,6 +1149,8 @@
       <div class="card">
         <div class="aligned-calc-wrap main-area-collapsed" id="alignedCalcWrap">
           <div class="aligned-calc-inner">
+            <div id="comboPrepSection"></div>
+
             <div class="beads-stand">
               <div class="beads-rods" id="beadsRodsArea"></div>
             </div>
@@ -876,14 +1175,14 @@
           <button type="button" class="btn btn-sky" style="width:100%;justify-content:center;" id="drawerTtsBtn" onclick="runTts()">🔊</button>
           <button type="button" class="btn btn-amber" style="width:100%;justify-content:center;" id="drawerSttBtn" onclick="runStt()">🎤</button>
           <button type="button" class="btn btn-rose" style="width:100%;justify-content:center;" id="recBtn" onclick="toggleAudioRec()">⏺</button>
-          <div id="sttOutput" style="font-size:0.74rem;color:#cbd5e1;background:#090e1a;border:1px solid #334155;border-radius:5px;padding:4px;min-height:24px;">
-            🎤 ...
+          <div id="sttOutput" style="font-size:0.74rem;color:#cbd5e1;background:#090e1a;border:2.5px solid #475569;border-radius:5px;padding:4px;min-height:24px;">
+            ...
           </div>
         </div>
 
         <button type="button" class="btn" style="width:100%;justify-content:space-between;padding:4px 6px;"
           id="checklistDrawerBtn" onclick="toggleChecklistDrawer()">
-          <span id="checklistSummaryLabel">✓ 0/3</span>
+          <span id="checklistSummaryLabel">0/3</span>
           <span id="checklistDrawerArrow">▾</span>
         </button>
 
@@ -899,102 +1198,96 @@
 
 
 
-
-
 <!-- Part 3 -->
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script>
     const MBO_CONFIG = {
       GAME_CODE: 'MBO5',
       LEVEL_CODE: 'L01',
-      GAS_URL: 'https://script.google.com/macros/s/AKfycbw-0ZiGBKEb7-0-L6dPWlwJ9vJtCmWJ9gtq_vZbR1EMZJg046rcyBJto1B7LYlPs8Mv/exec',
-      ADMIN_CODE: '5B15',
-      PASS_SCORE: 100,
       ANIM_SPEED_FACTOR: 2.0
     };
 
-    const PLACE_META_10 = [
-      { short: 'AC', en: 'Arab / 10^9', ta: 'நூறு கோடி', mult: 1000000000 },
-      { short: 'TC', en: 'Ten Crore', ta: 'பத்து கோடி', mult: 100000000 },
-      { short: 'C', en: 'Crore', ta: 'கோடி', mult: 10000000 },
-      { short: 'TL', en: 'Ten Lakh', ta: 'பத்து லட்சம்', mult: 1000000 },
-      { short: 'L', en: 'Lakh', ta: 'லட்சம்', mult: 100000 },
-      { short: 'TTh', en: 'Ten Thousand', ta: 'பத்தாயிரம்', mult: 10000 },
-      { short: 'Th', en: 'Thousand', ta: 'ஆயிரம்', mult: 1000 },
-      { short: 'H', en: 'Hundreds', ta: 'நூறு', mult: 100 },
-      { short: 'T', en: 'Tens', ta: 'பத்து', mult: 10 },
-      { short: 'O', en: 'Ones', ta: 'ஒன்று', mult: 1 }
+    const PLACE_META_10_INDIAN = [
+      { short: 'நூகோ', en: 'Hundred Crore', ta: 'நூறு கோடி', mult: 1000000000 },
+      { short: 'பகோ', en: 'Ten Crore', ta: 'பத்து கோடி', mult: 100000000 },
+      { short: 'கோ', en: 'Crore', ta: 'கோடி', mult: 10000000 },
+      { short: 'பஇ', en: 'Ten Lakh', ta: 'பத்து லட்சம்', mult: 1000000 },
+      { short: 'இ', en: 'Lakh', ta: 'லட்சம்', mult: 100000 },
+      { short: 'பஆ', en: 'Ten Thousand', ta: 'பத்தாயிரம்', mult: 10000 },
+      { short: 'ஆ', en: 'Thousand', ta: 'ஆயிரம்', mult: 1000 },
+      { short: 'நூ', en: 'Hundreds', ta: 'நூறு', mult: 100 },
+      { short: 'ப', en: 'Tens', ta: 'பத்து', mult: 10 },
+      { short: 'ஒ', en: 'Ones', ta: 'ஒன்று', mult: 1 }
     ];
+
+    const PLACE_META_10_INTL = [
+      { short: 'பி.', en: 'Billion', ta: 'பில்லியன்', mult: 1000000000 },
+      { short: 'நூமி.', en: 'Hundred Million', ta: 'நூறு மில்லியன்', mult: 100000000 },
+      { short: 'பமி', en: 'Ten Million', ta: 'பத்து மில்லியன்', mult: 10000000 },
+      { short: 'மி', en: 'Million', ta: 'மில்லியன்', mult: 1000000 },
+      { short: 'நூஆ', en: 'Hundred Thousand', ta: 'நூறு ஆயிரம்', mult: 100000 },
+      { short: 'பஆ', en: 'Ten Thousand', ta: 'பத்தாயிரம்', mult: 10000 },
+      { short: 'ஆ', en: 'Thousand', ta: 'ஆயிரம்', mult: 1000 },
+      { short: 'நூ', en: 'Hundreds', ta: 'நூறு', mult: 100 },
+      { short: 'ப', en: 'Tens', ta: 'பத்து', mult: 10 },
+      { short: 'ஒ', en: 'Ones', ta: 'ஒன்று', mult: 1 }
+    ];
+
+    function getActivePlaceMeta() {
+      return mboState.numberSystem === 'intl' ? PLACE_META_10_INTL : PLACE_META_10_INDIAN;
+    }
 
     const UI_TEXT = {
       en: {
         recStop: '⏹',
         recStart: '⏺',
-        listening: '🎤 ...',
-        heardPrefix: '🎤',
-        sttRecorded: '🎤 ✓',
-        sttCaptured: '🎤 ✓',
-        newSumMsg: '🎲 ✓',
-        okMsg: '✓',
-        exactQMsg: '✓',
+        listening: '...',
+        heardPrefix: '',
+        sttRecorded: 'OK',
+        sttCaptured: 'OK',
+        newSumMsg: 'OK',
+        okMsg: 'OK',
+        exactQMsg: 'OK',
         contTypeMsg: '...',
-        checkBlinkMsg: '⚠',
-        usedOneChance: (boxName) => `${boxName}: 1 chance used`,
-        rightBlocked: (col) => `→ ${col} ✓/C first`,
-        unclickedNonZeroBlocked: (col) => `Click the pending digits in ${col}`,
-        carryErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
-        digitErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
-        divErr: (val) => `÷: ${val}≠`,
-        carryShortErr: (col) => `C ${col} ⚠`,
-        colShortErr: (col) => `${col} ⚠`,
-        uploading: '⏳',
-        submittedMsg: (pct) => `✔ ${pct}%`,
-        needAllOps: (pct) => `+/−/×/÷ 100% (${pct}%)`,
-        needVoice: '🔊 + 🎤 + ⏺'
+        usedOneChance: (boxName) => `${boxName}: 1`,
+        rightBlocked: (col) => `${col} 1st`,
+        unclickedNonZeroBlocked: (col) => `${col}`,
+        carryErr: (col, val, expVal) => `${col}: ${val}!=${expVal}`,
+        digitErr: (col, val, expVal) => `${col}: ${val}!=${expVal}`,
+        divErr: (val) => `/: ${val}!=`
       },
       ta: {
         recStop: '⏹',
         recStart: '⏺',
-        listening: '🎤 ...',
-        heardPrefix: '🎤',
-        sttRecorded: '🎤 ✓',
-        sttCaptured: '🎤 ✓',
-        newSumMsg: '🎲 ✓',
-        okMsg: '✓',
-        exactQMsg: '✓',
+        listening: '...',
+        heardPrefix: '',
+        sttRecorded: 'OK',
+        sttCaptured: 'OK',
+        newSumMsg: 'OK',
+        okMsg: 'OK',
+        exactQMsg: 'OK',
         contTypeMsg: '...',
-        checkBlinkMsg: '⚠',
-        usedOneChance: (boxName) => `${boxName}: ஒரே ஒரு வாய்ப்பு`,
-        rightBlocked: (col) => `→ ${col} ✓/C first`,
-        unclickedNonZeroBlocked: (col) => `${col} இல் மீதமுள்ள எண்களை அழுத்தவும்`,
-        carryErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
-        digitErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
-        divErr: (val) => `÷: ${val}≠`,
-        carryShortErr: (col) => `C ${col} ⚠`,
-        colShortErr: (col) => `${col} ⚠`,
-        uploading: '⏳',
-        submittedMsg: (pct) => `✔ ${pct}%`,
-        needAllOps: (pct) => `+/−/×/÷ 100% (${pct}%)`,
-        needVoice: '🔊 + 🎤 + ⏺'
+        usedOneChance: (boxName) => `${boxName}: 1`,
+        rightBlocked: (col) => `${col} 1st`,
+        unclickedNonZeroBlocked: (col) => `${col}`,
+        carryErr: (col, val, expVal) => `${col}: ${val}!=${expVal}`,
+        digitErr: (col, val, expVal) => `${col}: ${val}!=${expVal}`,
+        divErr: (val) => `/: ${val}!=`
       }
-    };
-
-    const mboParams = new URLSearchParams(window.location.search);
-    const mboCtx = {
-      stuId: (mboParams.get('stuId') || mboParams.get('code') || '5B15').trim().toUpperCase(),
-      shortCode: (mboParams.get('code') || mboParams.get('stuId') || '5B15').trim().toUpperCase().slice(0, 4),
-      name: (mboParams.get('name') || mboParams.get('firstName') || 'Student').trim(),
-      std: (mboParams.get('std') || '5').trim(),
-      dayNo: Number(mboParams.get('day') || mboParams.get('trial') || 1)
     };
 
     let mboState = {
       lang: 'en',
+      numberSystem: 'indian',
       op: 'add',
       questionMode: 'computer',
       addRowCount: 6,
+      comboMode: 'random',
+      comboSourceNums: [],
+      comboExpectedNums: [],
+      comboFixedMask: Array(9).fill(false),
+      comboDraftInputs: Array(9).fill(''),
+      comboReadyForAdd: false,
       problems: {},
-      solvedOps: {},
       activeColIdx: 9,
       beadsCounts: Array(10).fill(0),
       carryBeadsCounts: Array(10).fill(0),
@@ -1014,12 +1307,42 @@
       audioBlob: null,
       mediaRecorder: null,
       audioChunks: [],
-      isRecording: false,
-      startTime: Date.now()
+      isRecording: false
     };
 
     function t() {
       return UI_TEXT[mboState.lang] || UI_TEXT.en;
+    }
+
+    function autoFitNumberInputWidth(inp, minPx = 28, extraPadPx = 16) {
+      if (!inp) return;
+      const textLen = Math.max((inp.value || '').length, (inp.placeholder || '').length, 1);
+      const computedPx = Math.max(minPx, textLen * 12 + extraPadPx);
+      inp.style.width = `${computedPx}px`;
+    }
+
+    function autoFitAllNumberInputs() {
+      for (let i = 1; i <= 9; i++) {
+        autoFitNumberInputWidth(document.getElementById(`userNum${i}`), 28, 16);
+      }
+      for (let c = 0; c < 9; c++) {
+        autoFitNumberInputWidth(document.getElementById(`comboPrepInp${c}`), 56, 18);
+      }
+    }
+
+    function syncNumberSystemToggleUI() {
+      const btn = document.getElementById('numSysToggleBtn');
+      if (!btn) return;
+      const isIntl = mboState.numberSystem === 'intl';
+      btn.classList.toggle('intl-sys', isIntl);
+      btn.textContent = isIntl ? 'UN' : 'IN';
+    }
+
+    function toggleNumberSystem() {
+      mboState.numberSystem = mboState.numberSystem === 'indian' ? 'intl' : 'indian';
+      syncNumberSystemToggleUI();
+      buildBeadsStand();
+      renderOperation();
     }
 
     function ensureFullscreenActive() {
@@ -1033,20 +1356,226 @@
       document.addEventListener('pointerdown', ensureFullscreenActive, { once: true });
       generateAllProblems();
       buildBeadsStand();
-      syncTopNumberBoxesFromMode();
+      syncLangToggleUI();
+      syncNumberSystemToggleUI();
+      syncModeToggleUI();
+      syncComboDropdownUI();
+      syncTopNumberBoxesFromMode(false);
       syncMainCalcAreaUI();
       syncRightPanelUI();
       renderOperation();
+      autoFitAllNumberInputs();
       updateChecklistUI();
     });
+
+    function isSpinnerNineAddMode() {
+      return mboState.op === 'add' && Number(mboState.addRowCount) === 9;
+    }
+
+    function isPrimeNum(n) {
+      if (n < 2) return false;
+      if (n === 2) return true;
+      if (n % 2 === 0) return false;
+      const limit = Math.floor(Math.sqrt(n));
+      for (let d = 3; d <= limit; d += 2) {
+        if (n % d === 0) return false;
+      }
+      return true;
+    }
+
+    function nextPrimeAfter(n) {
+      let cand = Math.max(2, Math.floor(n) + 1);
+      while (!isPrimeNum(cand)) {
+        cand++;
+      }
+      return cand;
+    }
+
+    function syncComboDropdownUI() {
+      const sel = document.getElementById('comboSelect');
+      if (!sel) return;
+      const show = isSpinnerNineAddMode();
+      sel.classList.toggle('combo-hidden', !show);
+      if (!show) {
+        mboState.comboMode = 'random';
+        mboState.comboReadyForAdd = false;
+        sel.value = 'random';
+      } else {
+        sel.value = mboState.comboMode;
+      }
+    }
+
+    function getTopBarNumbers9() {
+      const p = mboState.problems.add;
+      const arr = [];
+      for (let i = 1; i <= 9; i++) {
+        const el = document.getElementById(`userNum${i}`);
+        if (el && el.value !== '') {
+          arr.push(Number(el.value.replace(/[^0-9]/g, '')) || 0);
+        } else {
+          arr.push(p ? (Number(p[`n${i}`]) || 0) : 0);
+        }
+      }
+      return arr;
+    }
+
+    function buildComboSequenceAndMask(mode, srcNums) {
+      const cleanSrc = srcNums.map(function (v) { return Math.max(0, Number(v) || 0); });
+      let expected = [];
+      const fixedMask = Array(9).fill(false);
+
+      if (mode === 'prev') {
+        expected = cleanSrc.map(function (v) { return Math.max(0, v - 1); });
+      } else if (mode === 'next') {
+        expected = cleanSrc.map(function (v) { return v + 1; });
+      } else if (mode === 'asc') {
+        expected = cleanSrc.slice().sort(function (a, b) { return a - b; });
+      } else if (mode === 'desc') {
+        expected = cleanSrc.slice().sort(function (a, b) { return b - a; });
+      } else if (mode === 'missing') {
+        const step = 2;
+        const startEven = randInt(50, 490) * 2;
+        for (let i = 0; i < 9; i++) {
+          expected.push(startEven + i * step);
+          fixedMask[i] = (i % 2 === 0);
+        }
+      } else if (mode === 'odd') {
+        const startOdd = randInt(5, 490) * 2 + 1;
+        for (let i = 0; i < 9; i++) {
+          expected.push(startOdd + i * 2);
+        }
+        fixedMask[0] = true;
+        fixedMask[8] = true;
+      } else if (mode === 'even') {
+        const startEven = randInt(5, 490) * 2;
+        for (let i = 0; i < 9; i++) {
+          expected.push(startEven + i * 2);
+        }
+        fixedMask[0] = true;
+        fixedMask[8] = true;
+      } else if (mode === 'prime') {
+        let curP = nextPrimeAfter(randInt(1, 150));
+        for (let i = 0; i < 9; i++) {
+          expected.push(curP);
+          curP = nextPrimeAfter(curP);
+        }
+        fixedMask[0] = true;
+        fixedMask[8] = true;
+      } else if (mode === 'pattern') {
+        const startVal = randInt(10, 200);
+        const diffVal = randInt(3, 25);
+        for (let i = 0; i < 9; i++) {
+          expected.push(startVal + i * diffVal);
+        }
+        const revealCount = randInt(1, 3);
+        const chosenIndices = shuffleArray([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, revealCount);
+        chosenIndices.forEach(function (idx) {
+          fixedMask[idx] = true;
+        });
+      } else {
+        expected = cleanSrc;
+      }
+
+      const drafts = expected.map(function (val, idx) {
+        return fixedMask[idx] ? String(val) : '';
+      });
+
+      return {
+        expected: expected,
+        fixedMask: fixedMask,
+        drafts: drafts
+      };
+    }
+
+    function onComboSelectChange(modeVal) {
+      mboState.comboMode = modeVal || 'random';
+      if (mboState.comboMode === 'random') {
+        mboState.comboReadyForAdd = false;
+        mboState.comboExpectedNums = [];
+        mboState.comboFixedMask = Array(9).fill(false);
+        mboState.comboDraftInputs = Array(9).fill('');
+        syncTopNumberBoxesFromMode(true);
+        renderOperation();
+        return;
+      }
+
+      mboState.comboSourceNums = getTopBarNumbers9();
+      const built = buildComboSequenceAndMask(mboState.comboMode, mboState.comboSourceNums);
+      mboState.comboExpectedNums = built.expected;
+      mboState.comboFixedMask = built.fixedMask;
+      mboState.comboDraftInputs = built.drafts;
+      mboState.comboReadyForAdd = false;
+      mboState.mainAreaCollapsed = false;
+      syncTopNumberBoxesFromMode(true);
+      syncMainCalcAreaUI();
+      renderOperation();
+    }
+
+    function onComboDraftInput(idx, rawVal) {
+      if (mboState.comboFixedMask[idx]) return;
+      const cleaned = (rawVal || '').replace(/[^0-9]/g, '');
+      mboState.comboDraftInputs[idx] = cleaned;
+      const expectedList = mboState.comboExpectedNums;
+      const expectedStr = String(expectedList[idx]);
+      const inpEl = document.getElementById(`comboPrepInp${idx}`);
+
+      if (inpEl) {
+        if (inpEl.value !== cleaned) inpEl.value = cleaned;
+        autoFitNumberInputWidth(inpEl, 56, 18);
+        inpEl.classList.remove('combo-ok', 'combo-err');
+        if (cleaned !== '') {
+          if (cleaned === expectedStr) {
+            inpEl.classList.add('combo-ok');
+          } else if (!expectedStr.startsWith(cleaned)) {
+            inpEl.classList.add('combo-err');
+          }
+        }
+      }
+
+      const allMatch = expectedList.length === 9 && expectedList.every(function (expNum, i) {
+        return (mboState.comboDraftInputs[i] || '') === String(expNum);
+      });
+
+      if (allMatch) {
+        const pAdd = mboState.problems.add;
+        if (pAdd) {
+          for (let i = 0; i < 9; i++) {
+            pAdd[`n${i + 1}`] = Number(mboState.comboDraftInputs[i]) || 0;
+            const topEl = document.getElementById(`userNum${i + 1}`);
+            if (topEl) {
+              topEl.value = String(pAdd[`n${i + 1}`]);
+              autoFitNumberInputWidth(topEl, 28, 16);
+            }
+          }
+          buildProblemText('add', pAdd);
+        }
+        mboState.comboReadyForAdd = true;
+        mboState.clickedDigitKeys = {};
+        mboState.usedAnsBoxes = {};
+        mboState.usedCarryBoxes = {};
+        resetBeadsStand();
+        renderOperation();
+      }
+    }
+
+    function syncLangToggleUI() {
+      const btn = document.getElementById('langToggleBtn');
+      if (!btn) return;
+      const isTa = mboState.lang === 'ta';
+      btn.classList.toggle('ta-lang', isTa);
+      btn.textContent = isTa ? 'த' : 'EN';
+    }
 
     function setUiLanguage(langCode) {
       mboState.lang = langCode === 'ta' ? 'ta' : 'en';
       document.documentElement.lang = mboState.lang;
-      document.getElementById('langEnBtn').classList.toggle('active', mboState.lang === 'en');
-      document.getElementById('langTaBtn').classList.toggle('active', mboState.lang === 'ta');
+      syncLangToggleUI();
       renderOperation();
       updateChecklistUI();
+    }
+
+    function toggleUiLanguage() {
+      setUiLanguage(mboState.lang === 'en' ? 'ta' : 'en');
     }
 
     function getPromptInstructionHtml(pObj) {
@@ -1059,15 +1588,15 @@
     function syncPromptVisibility() {
       const promptEl = document.getElementById('mboPrompt');
       if (!promptEl) return;
-      promptEl.classList.toggle('hidden-in-user', mboState.questionMode === 'user');
+      promptEl.classList.add('hidden-in-user');
     }
 
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-    function rand10Digit(minDigits = 6, maxDigits = 9) {
-      const len = randInt(minDigits, maxDigits);
+    function randExactDigits(digitsLen) {
+      const len = Math.max(1, Math.min(9, Number(digitsLen) || 1));
       let s = String(randInt(1, 9));
       for (let i = 1; i < len; i++) {
         s += String(randInt(0, 9));
@@ -1075,15 +1604,28 @@
       return Number(s);
     }
 
+    function rand10Digit(minDigits = 6, maxDigits = 9) {
+      const lo = Math.max(1, Math.min(9, minDigits));
+      const hi = Math.max(lo, Math.min(9, maxDigits));
+      return randExactDigits(randInt(lo, hi));
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
     function getActiveTermsAdd(pObj) {
-      const allTerms = [
-        Number(pObj.n1) || 0,
-        Number(pObj.n2) || 0,
-        Number(pObj.n3) || 0,
-        Number(pObj.n4) || 0,
-        Number(pObj.n5) || 0,
-        Number(pObj.n6) || 0
-      ];
+      const allTerms = [];
+      for (let i = 1; i <= 9; i++) {
+        allTerms.push(Number(pObj[`n${i}`]) || 0);
+      }
       return allTerms.slice(0, mboState.addRowCount);
     }
 
@@ -1109,17 +1651,56 @@
       }
     }
 
+    function populateRandomAddNumbersForRowCount(count) {
+      const p = mboState.problems.add;
+      if (!p) return;
+      const nCount = Math.max(2, Math.min(9, Number(count) || 6));
+      const digitLengths = [];
+      for (let d = 1; d <= nCount; d++) {
+        digitLengths.push(d);
+      }
+      const shuffledLengths = shuffleArray(digitLengths);
+      for (let i = 1; i <= 9; i++) {
+        if (i <= nCount) {
+          p[`n${i}`] = randExactDigits(shuffledLengths[i - 1]);
+        } else {
+          p[`n${i}`] = 0;
+        }
+      }
+      buildProblemText('add', p);
+    }
+
+    function stepAddRowCount(delta) {
+      const cur = Math.max(2, Math.min(9, Number(mboState.addRowCount) || 6));
+      const next = Math.max(2, Math.min(9, cur + Number(delta || 0)));
+      setAddRowCount(next);
+    }
+
     function setAddRowCount(val) {
-      const parsed = Math.max(2, Math.min(6, Number(val) || 6));
+      const numVal = parseInt(String(val || '').trim(), 10);
+      if (isNaN(numVal)) return;
+      const parsed = Math.max(2, Math.min(9, numVal));
       mboState.addRowCount = parsed;
       const spinner = document.getElementById('rowCountSpinner');
       if (spinner && Number(spinner.value) !== parsed) {
         spinner.value = String(parsed);
       }
-      if (mboState.problems.add) {
-        buildProblemText('add', mboState.problems.add);
+
+      if (mboState.op !== 'add') {
+        selectOperation('add');
       }
-      syncTopNumberBoxesFromMode();
+
+      mboState.comboReadyForAdd = false;
+      mboState.comboExpectedNums = [];
+      mboState.comboFixedMask = Array(9).fill(false);
+      mboState.comboDraftInputs = Array(9).fill('');
+      syncComboDropdownUI();
+      populateRandomAddNumbersForRowCount(parsed);
+      mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
+      syncTopNumberBoxesFromMode(true);
+      resetBeadsStand();
       renderOperation();
     }
 
@@ -1127,39 +1708,61 @@
       return mboState.op === 'add' ? mboState.addRowCount : 2;
     }
 
-    function syncTopNumberBoxesFromMode() {
+    function syncTopNumberBoxesFromMode(populateValuesInUserMode) {
       const wrap = document.getElementById('userTopInputs');
       if (wrap) {
         wrap.classList.add('visible');
       }
       const activeCount = getActiveTopInputCount();
+      const blockTopUserEntry = isSpinnerNineAddMode();
       const p = mboState.problems[mboState.op];
-      const vals = p ? [p.n1, p.n2, p.n3 || 0, p.n4 || 0, p.n5 || 0, p.n6 || 0] : [0, 0, 0, 0, 0, 0];
+      const vals = [];
+      for (let i = 1; i <= 9; i++) {
+        vals.push(p ? (Number(p[`n${i}`]) || 0) : 0);
+      }
 
-      for (let i = 1; i <= 6; i++) {
+      const spinnerWrap = document.getElementById('rowSpinnerWrap');
+      if (spinnerWrap) {
+        spinnerWrap.style.opacity = '1';
+      }
+
+      for (let i = 1; i <= 9; i++) {
         const el = document.getElementById(`userNum${i}`);
+        const slotWrap = el ? el.closest('.input-spot-wrap') : null;
         if (!el) continue;
-        const isShown = i <= activeCount;
-        el.style.display = isShown ? 'inline-block' : 'none';
-        el.disabled = !isShown;
-        if (!isShown) {
+        const isActiveSlot = i <= activeCount;
+        if (slotWrap) {
+          slotWrap.classList.toggle('slot-hidden', !isActiveSlot);
+        }
+        el.style.display = isActiveSlot ? 'inline-block' : 'none';
+        el.disabled = !isActiveSlot || blockTopUserEntry;
+        el.readOnly = blockTopUserEntry;
+        el.classList.toggle('top-box-blocked', !isActiveSlot || blockTopUserEntry);
+
+        if (!isActiveSlot) {
           el.value = '';
-        } else if (mboState.questionMode === 'user') {
+        } else if (mboState.questionMode === 'user' && !populateValuesInUserMode && !blockTopUserEntry) {
           el.value = '';
         } else {
           const v = vals[i - 1];
           el.value = v ? String(v) : '0';
         }
+        autoFitNumberInputWidth(el, 28, 16);
       }
       updateNextActionBlink();
     }
 
     function onTopUserNumbersChange() {
+      if (isSpinnerNineAddMode()) {
+        syncTopNumberBoxesFromMode(true);
+        return;
+      }
+
       const p = mboState.problems[mboState.op];
       if (!p) return;
       const activeCount = getActiveTopInputCount();
 
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i <= 9; i++) {
         const el = document.getElementById(`userNum${i}`);
         if (!el) continue;
         if (i > activeCount) {
@@ -1169,6 +1772,7 @@
         }
         const cleaned = (el.value || '').replace(/[^0-9]/g, '').slice(0, 10);
         if (el.value !== cleaned) el.value = cleaned;
+        autoFitNumberInputWidth(el, 28, 16);
         p[`n${i}`] = Number(cleaned) || 0;
       }
 
@@ -1187,12 +1791,16 @@
     }
 
     function generateAllProblems() {
-      const a1 = rand10Digit(6, 9);
-      const a2 = rand10Digit(6, 9);
-      const a3 = rand10Digit(6, 9);
-      const a4 = rand10Digit(6, 9);
-      const a5 = rand10Digit(6, 9);
-      const a6 = rand10Digit(6, 9);
+      const addObj = { sym: '+', ans: 0 };
+      const maxD = mboState.addRowCount;
+      const digitLengths = [];
+      for (let d = 1; d <= maxD; d++) {
+        digitLengths.push(d);
+      }
+      const shuffledAddLengths = shuffleArray(digitLengths);
+      for (let i = 1; i <= 9; i++) {
+        addObj[`n${i}`] = i <= maxD ? randExactDigits(shuffledAddLengths[i - 1]) : 0;
+      }
 
       const b1 = rand10Digit(8, 10);
       const b2 = rand10Digit(6, Math.min(9, String(b1).length));
@@ -1207,7 +1815,7 @@
       const dDividend = dDivisor * dQuotient;
 
       mboState.problems = {
-        add: { sym: '+', n1: a1, n2: a2, n3: a3, n4: a4, n5: a5, n6: a6, ans: 0 },
+        add: addObj,
         sub: { sym: '−', n1: subHi, n2: subLo, ans: subHi - subLo },
         mul: { sym: '×', n1: m1, n2: m2, ans: m1 * m2 },
         div: { sym: '÷', n1: dDividend, n2: dDivisor, ans: dQuotient }
@@ -1215,27 +1823,46 @@
       ['add', 'sub', 'mul', 'div'].forEach(function (k) {
         buildProblemText(k, mboState.problems[k]);
       });
-      mboState.solvedOps = {};
       mboState.clickedDigitKeys = {};
       mboState.usedAnsBoxes = {};
       mboState.usedCarryBoxes = {};
     }
 
+    function syncModeToggleUI() {
+      const btn = document.getElementById('modeToggleBtn');
+      if (!btn) return;
+      const isUser = mboState.questionMode === 'user';
+      btn.classList.toggle('user-mode', isUser);
+      btn.textContent = isUser ? '✍️' : '💻';
+    }
+
     function setQuestionInputMode(mode) {
-      mboState.questionMode = mode;
-      document.getElementById('modeCompBtn').classList.toggle('active', mode === 'computer');
-      document.getElementById('modeUserBtn').classList.toggle('active', mode === 'user');
-      if (mode === 'computer') {
+      mboState.questionMode = mode === 'user' ? 'user' : 'computer';
+      syncModeToggleUI();
+      mboState.comboReadyForAdd = false;
+      mboState.comboDraftInputs = Array(9).fill('');
+      if (mboState.questionMode === 'computer') {
         generateAllProblems();
+        if (isSpinnerNineAddMode() && mboState.comboMode !== 'random') {
+          mboState.comboSourceNums = getTopBarNumbers9();
+          const built = buildComboSequenceAndMask(mboState.comboMode, mboState.comboSourceNums);
+          mboState.comboExpectedNums = built.expected;
+          mboState.comboFixedMask = built.fixedMask;
+          mboState.comboDraftInputs = built.drafts;
+        }
       } else {
         mboState.clickedDigitKeys = {};
         mboState.usedAnsBoxes = {};
         mboState.usedCarryBoxes = {};
       }
       syncPromptVisibility();
-      syncTopNumberBoxesFromMode();
+      syncTopNumberBoxesFromMode(false);
       resetBeadsStand();
       renderOperation();
+    }
+
+    function toggleQuestionInputMode() {
+      setQuestionInputMode(mboState.questionMode === 'computer' ? 'user' : 'computer');
     }
 
     function syncMainCalcAreaUI() {
@@ -1262,7 +1889,6 @@
       mboState.rightCollapsed = !mboState.rightCollapsed;
       syncRightPanelUI();
     }
-
 
 
 
@@ -1391,7 +2017,7 @@
             }
             buildBeadsStand();
             refreshExpandedSubDigits();
-            fly.style.opacity = '0';
+            fly.style.opacity = '1';
             setTimeout(function () {
               if (fly.parentNode) fly.parentNode.removeChild(fly);
               if (lastOne && typeof onAllLanded === 'function') {
@@ -1436,7 +2062,7 @@
               if (pillEl) {
                 pillEl.style.transition = `transform ${shrinkDurSec}s linear, opacity ${shrinkDurSec}s linear`;
                 pillEl.style.transform = `translate(0px, ${moveDownPx}px) scale(0.2)`;
-                pillEl.style.opacity = '0';
+                pillEl.style.opacity = '1';
               }
               if (rectOverlay) {
                 const remSpan = Math.max(1, 10 - (stepOrder + 1));
@@ -1533,6 +2159,7 @@
       if (!area) return;
       area.innerHTML = '';
 
+      const activeMeta = getActivePlaceMeta();
       const spacer = document.createElement('div');
       spacer.className = 'beads-spacer-col';
       spacer.textContent = '🧮';
@@ -1546,7 +2173,7 @@
         const digitBeads = mboState.beadsCounts[r] || 0;
         const carryBeads = mboState.carryBeadsCounts[r] || 0;
         const totalBeads = digitBeads + carryBeads;
-        const totalPlaceValue = totalBeads * PLACE_META_10[r].mult;
+        const totalPlaceValue = totalBeads * activeMeta[r].mult;
         const isRoundingThisRod = mboState.roundingRodIdx === r;
         const topTenStart = Math.max(1, totalBeads - 9);
 
@@ -1602,18 +2229,22 @@
                 return;
               }
               mboState.activeColIdx = rodIdx;
-              const nextVal = mboState.beadsCounts[rodIdx] === beadVal ? beadVal - 1 : beadVal;
-              mboState.beadsCounts[rodIdx] = Math.max(0, Math.min(27, nextVal));
-              normalizeRodCarryOverflow(rodIdx);
 
-              const pvEl = document.getElementById(`pv${rodIdx}`);
-              if (pvEl && mboState.op !== 'div' && !isAnsBoxLockedBySingleChance(rodIdx)) {
-                const modVal = mboState.beadsCounts[rodIdx] % 10;
-                pvEl.value = modVal > 0 ? String(modVal) : '';
-                validateDigitAtIndex(rodIdx, pvEl, true);
-              } else {
-                highlightActiveColumn(rodIdx);
+              // In Addition mode, beads never return/retract on click
+              if (mboState.op !== 'add') {
+                const nextVal = mboState.beadsCounts[rodIdx] === beadVal ? beadVal - 1 : beadVal;
+                mboState.beadsCounts[rodIdx] = Math.max(0, Math.min(27, nextVal));
+                normalizeRodCarryOverflow(rodIdx);
+
+                const pvEl = document.getElementById(`pv${rodIdx}`);
+                if (pvEl && mboState.op !== 'div' && !isAnsBoxLockedBySingleChance(rodIdx)) {
+                  const modVal = mboState.beadsCounts[rodIdx] % 10;
+                  pvEl.value = modVal > 0 ? String(modVal) : '';
+                  validateDigitAtIndex(rodIdx, pvEl, true);
+                  return;
+                }
               }
+              highlightActiveColumn(rodIdx);
             };
           })(r, b);
           stackEl.appendChild(pill);
@@ -1636,7 +2267,7 @@
         bottomMeta.className = 'rod-bottom-meta';
         const lbl = document.createElement('div');
         lbl.className = 'rod-label';
-        lbl.textContent = PLACE_META_10[r].short;
+        lbl.textContent = activeMeta[r].short;
         bottomMeta.appendChild(lbl);
         rod.appendChild(bottomMeta);
 
@@ -1654,12 +2285,17 @@
         updateNextActionBlink();
         return;
       }
-      mboState.carryBeadsCounts[colIdx] = 0;
-      buildBeadsStand();
-      if (clampedCarry > 0 && sourceEl) {
+      if (mboState.op !== 'add') {
+        mboState.carryBeadsCounts[colIdx] = 0;
+        buildBeadsStand();
+      }
+      const toAdd = mboState.op === 'add'
+        ? Math.max(0, clampedCarry - alreadyOnRod)
+        : clampedCarry;
+      if (toAdd > 0 && sourceEl) {
         mboState.isAnimating = true;
         updateNextActionBlink();
-        launchFlyingBeadsFromElement(sourceEl, colIdx, clampedCarry, true, function () {
+        launchFlyingBeadsFromElement(sourceEl, colIdx, toAdd, true, function () {
           normalizeRodCarryOverflow(colIdx);
         });
       } else {
@@ -1725,8 +2361,9 @@
 
     function showUnclickedNonZeroWarning(colIdx, pendingCell) {
       const u = t();
+      const activeMeta = getActivePlaceMeta();
       clearStaleDigitErrors();
-      showInstantError(u.unclickedNonZeroBlocked(PLACE_META_10[colIdx].short));
+      showInstantError(u.unclickedNonZeroBlocked(activeMeta[colIdx].short));
       if (pendingCell) {
         pendingCell.classList.add('error-blink');
       }
@@ -1737,6 +2374,7 @@
       if (mboState.op === 'div') return null;
       const p = mboState.problems[mboState.op];
       if (!p) return null;
+      const activeMeta = getActivePlaceMeta();
       const expectedDigits = digits10(p.ans);
       const expectedCarries = mboState.op === 'add' ? getExpectedCarriesAdd(p) : null;
 
@@ -1744,7 +2382,7 @@
         const pvEl = document.getElementById(`pv${r}`);
         const pvVal = pvEl ? (pvEl.value || '').trim() : '';
         if (pvVal === '' || pvVal !== expectedDigits[r]) {
-          return { type: 'pv', colIdx: r, short: PLACE_META_10[r].short, el: pvEl };
+          return { type: 'pv', colIdx: r, short: activeMeta[r].short, el: pvEl };
         }
 
         if (mboState.op === 'add' && r > 0) {
@@ -1754,10 +2392,10 @@
           const expCarry = expectedCarries[carryColIdx];
           if (expCarry > 0) {
             if (crVal === '' || Number(crVal) !== expCarry) {
-              return { type: 'carry', colIdx: carryColIdx, short: PLACE_META_10[carryColIdx].short, el: crEl };
+              return { type: 'carry', colIdx: carryColIdx, short: activeMeta[carryColIdx].short, el: crEl };
             }
           } else if (crVal !== '' && Number(crVal) !== 0) {
-            return { type: 'carry', colIdx: carryColIdx, short: PLACE_META_10[carryColIdx].short, el: crEl };
+            return { type: 'carry', colIdx: carryColIdx, short: activeMeta[carryColIdx].short, el: crEl };
           }
         }
       }
@@ -1826,6 +2464,12 @@
       host.classList.add('next-square-spot');
     }
 
+    function getAddRowTags() {
+      const allTags = ['top', 'bot', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
+      if (mboState.op !== 'add') return ['top', 'bot'];
+      return allTags.slice(0, mboState.addRowCount);
+    }
+
     function updateNextActionBlink() {
       document.querySelectorAll('.next-square-spot').forEach(function (el) {
         el.classList.remove('next-square-spot');
@@ -1833,7 +2477,7 @@
 
       if (mboState.isAnimating) return;
 
-      if (mboState.questionMode === 'user') {
+      if (mboState.questionMode === 'user' && !isSpinnerNineAddMode()) {
         const activeCount = getActiveTopInputCount();
         for (let i = 1; i <= activeCount; i++) {
           const inp = document.getElementById(`userNum${i}`);
@@ -1850,14 +2494,24 @@
         return;
       }
 
+      if (isSpinnerNineAddMode() && mboState.comboMode !== 'random' && !mboState.comboReadyForAdd) {
+        for (let i = 0; i < 9; i++) {
+          if (!mboState.comboFixedMask[i]) {
+            const cInp = document.getElementById(`comboPrepInp${i}`);
+            const expStr = String(mboState.comboExpectedNums[i] ?? '');
+            if (cInp && cInp.value !== expStr) {
+              attachSquareSpot(cInp);
+              return;
+            }
+          }
+        }
+      }
+
       if (mboState.op === 'div') {
         const divInp = document.getElementById('divQuotientInput');
         const expectedStr = String(mboState.problems.div.ans);
         if (divInp && divInp.value !== expectedStr) {
           attachSquareSpot(divInp);
-        } else {
-          const chkBtn = document.getElementById('checkStepBtn');
-          if (chkBtn && !mboState.solvedOps.div) attachSquareSpot(chkBtn);
         }
         return;
       }
@@ -1866,14 +2520,7 @@
       if (!p) return;
       const expectedDigits = digits10(p.ans);
       const expectedCarries = mboState.op === 'add' ? getExpectedCarriesAdd(p) : null;
-
-      const rowTags = ['top', 'bot'];
-      if (mboState.op === 'add') {
-        if (mboState.addRowCount >= 3) rowTags.push('third');
-        if (mboState.addRowCount >= 4) rowTags.push('fourth');
-        if (mboState.addRowCount >= 5) rowTags.push('fifth');
-        if (mboState.addRowCount >= 6) rowTags.push('sixth');
-      }
+      const rowTags = getAddRowTags();
 
       const firstNonZeroCol = expectedDigits.findIndex(function (d) { return d !== '0'; });
       const highestActiveCol = firstNonZeroCol === -1 ? 9 : firstNonZeroCol;
@@ -1918,17 +2565,13 @@
           }
         }
       }
-
-      const chkBtn = document.getElementById('checkStepBtn');
-      if (chkBtn && !mboState.solvedOps[mboState.op]) {
-        attachSquareSpot(chkBtn);
-      }
     }
 
     function onPvInputMouseDown(event, colIdx, inputEl) {
+      const activeMeta = getActivePlaceMeta();
       if (isAnsBoxLockedBySingleChance(colIdx)) {
         event.preventDefault();
-        showInstantError(t().usedOneChance(PLACE_META_10[colIdx].short));
+        showInstantError(t().usedOneChance(activeMeta[colIdx].short));
         return;
       }
       if (!isRightSideReadyForColumn(colIdx)) {
@@ -1945,11 +2588,12 @@
     }
 
     function onPvInputFocus(colIdx, inputEl) {
+      const activeMeta = getActivePlaceMeta();
       if (isAnsBoxLockedBySingleChance(colIdx)) {
         if (inputEl) {
           try { inputEl.blur(); } catch (e) {}
         }
-        showInstantError(t().usedOneChance(PLACE_META_10[colIdx].short));
+        showInstantError(t().usedOneChance(activeMeta[colIdx].short));
         return;
       }
       if (!isRightSideReadyForColumn(colIdx)) {
@@ -1974,29 +2618,24 @@
     function refreshExpandedSubDigits() {
       const p = mboState.problems[mboState.op];
       if (!p || mboState.op === 'div') return;
-      const d1 = digits10(p.n1);
-      const d2 = digits10(p.n2);
-      const d3 = digits10(p.n3 || 0);
-      const d4 = digits10(p.n4 || 0);
-      const d5 = digits10(p.n5 || 0);
-      const d6 = digits10(p.n6 || 0);
+
+      const activeMeta = getActivePlaceMeta();
+      const rowPrefixes = ['expTop', 'expBot', 'expThird', 'expFourth', 'expFifth', 'expSixth', 'expSeventh', 'expEighth', 'expNinth'];
+      const digitArrays = [];
+      for (let r = 1; r <= 9; r++) {
+        digitArrays.push(digits10(p[`n${r}`] || 0));
+      }
 
       for (let idx = 0; idx < 10; idx++) {
-        const mult = PLACE_META_10[idx].mult;
+        const mult = activeMeta[idx].mult;
         const isReached = idx >= mboState.activeColIdx;
 
-        const s1 = document.getElementById(`expTop${idx}`);
-        const s2 = document.getElementById(`expBot${idx}`);
-        const s3 = document.getElementById(`expThird${idx}`);
-        const s4 = document.getElementById(`expFourth${idx}`);
-        const s5 = document.getElementById(`expFifth${idx}`);
-        const s6 = document.getElementById(`expSixth${idx}`);
-        if (s1) s1.textContent = isReached ? `(${Number(d1[idx]) * mult})` : '';
-        if (s2) s2.textContent = isReached ? `(${Number(d2[idx]) * mult})` : '';
-        if (s3) s3.textContent = isReached ? `(${Number(d3[idx]) * mult})` : '';
-        if (s4) s4.textContent = isReached ? `(${Number(d4[idx]) * mult})` : '';
-        if (s5) s5.textContent = isReached ? `(${Number(d5[idx]) * mult})` : '';
-        if (s6) s6.textContent = isReached ? `(${Number(d6[idx]) * mult})` : '';
+        for (let r = 0; r < 9; r++) {
+          const subEl = document.getElementById(`${rowPrefixes[r]}${idx}`);
+          if (subEl) {
+            subEl.textContent = isReached ? `(${Number(digitArrays[r][idx]) * mult})` : '';
+          }
+        }
 
         const sc = document.getElementById(`expCarry${idx}`);
         if (sc && idx < 9) {
@@ -2014,8 +2653,6 @@
         }
       }
     }
-
-
 
 
 
@@ -2042,15 +2679,16 @@
       setQuestionInputMode('computer');
       document.getElementById('mboFeedback').style.color = '#fde68a';
       document.getElementById('mboFeedback').textContent = u.newSumMsg;
-      updateScoreLabel();
     }
 
     function selectOperation(opName) {
       mboState.op = opName;
-      document.querySelectorAll('.op-tab').forEach(function (btn) {
-        btn.classList.toggle('active', btn.dataset.op === opName);
-      });
-      syncTopNumberBoxesFromMode();
+      const sel = document.getElementById('opSelect');
+      if (sel && sel.value !== opName) {
+        sel.value = opName;
+      }
+      syncComboDropdownUI();
+      syncTopNumberBoxesFromMode(false);
       renderOperation();
     }
 
@@ -2086,11 +2724,12 @@
 
     function validateCarryAtIndex(colIdx, inputEl) {
       const u = t();
+      const activeMeta = getActivePlaceMeta();
       if (isCarryBoxLockedBySingleChance(colIdx)) {
         inputEl.value = mboState.usedCarryBoxes[getCarryBoxLockKey(colIdx)] || '';
         inputEl.disabled = true;
         inputEl.classList.add('locked-col');
-        showInstantError(u.usedOneChance(`C ${PLACE_META_10[colIdx].short}`));
+        showInstantError(u.usedOneChance(`C ${activeMeta[colIdx].short}`));
         updateNextActionBlink();
         return;
       }
@@ -2107,7 +2746,7 @@
         showRightBlockWarning(blocker || {
           type: 'pv',
           colIdx: colIdx + 1,
-          short: PLACE_META_10[colIdx + 1].short,
+          short: activeMeta[colIdx + 1].short,
           el: document.getElementById(`pv${colIdx + 1}`)
         });
         syncColumnLockState();
@@ -2116,7 +2755,9 @@
       }
 
       if (!val) {
-        syncCarryBeadsAtIndex(colIdx, 0, inputEl);
+        if (mboState.op !== 'add') {
+          syncCarryBeadsAtIndex(colIdx, 0, inputEl);
+        }
         highlightActiveColumn(colIdx);
         clearInstantErrorIfNoBlinks();
         updateNextActionBlink();
@@ -2127,11 +2768,11 @@
       inputEl.disabled = true;
       inputEl.classList.add('locked-col');
 
-      const expandedCarryVal = Number(val) * PLACE_META_10[colIdx].mult;
+      const expandedCarryVal = Number(val) * activeMeta[colIdx].mult;
       highlightActiveColumn(colIdx);
       if (Number(val) !== expectedCarries[colIdx]) {
         inputEl.classList.add('wrong-carry', 'error-blink');
-        showInstantError(u.carryErr(PLACE_META_10[colIdx].short, val, expandedCarryVal));
+        showInstantError(u.carryErr(activeMeta[colIdx].short, val, expandedCarryVal));
         updateNextActionBlink();
       } else {
         inputEl.classList.add('ok-carry');
@@ -2143,7 +2784,7 @@
 
     function showInstantError(message) {
       const fb = document.getElementById('mboFeedback');
-      fb.innerHTML = `<span class="instant-err-banner">⚠ ${message}</span>`;
+      fb.innerHTML = `<span class="instant-err-banner">${message}</span>`;
     }
 
     function clearInstantErrorIfNoBlinks() {
@@ -2158,11 +2799,12 @@
 
     function validateDigitAtIndex(colIdx, inputEl, skipBeadSync) {
       const u = t();
+      const activeMeta = getActivePlaceMeta();
       if (isAnsBoxLockedBySingleChance(colIdx)) {
         inputEl.value = mboState.usedAnsBoxes[getAnsBoxLockKey(colIdx)] || '';
         inputEl.disabled = true;
         inputEl.classList.add('locked-col');
-        showInstantError(u.usedOneChance(PLACE_META_10[colIdx].short));
+        showInstantError(u.usedOneChance(activeMeta[colIdx].short));
         updateNextActionBlink();
         return;
       }
@@ -2189,7 +2831,8 @@
         return;
       }
 
-      if (!skipBeadSync) {
+      // In Addition mode, beads are added by clicking digits and never set/reverted from answer boxes
+      if (!skipBeadSync && mboState.op !== 'add') {
         const hasExistingBeads = (mboState.beadsCounts[colIdx] || 0) > 0 || (mboState.carryBeadsCounts[colIdx] || 0) > 0;
         if (!hasExistingBeads) {
           mboState.beadsCounts[colIdx] = val ? Number(val) : 0;
@@ -2210,13 +2853,70 @@
       highlightActiveColumn(colIdx);
       if (val !== expectedStr) {
         inputEl.classList.add('wrong-cell', 'error-blink');
-        showInstantError(u.digitErr(PLACE_META_10[colIdx].short, val, Number(val) * PLACE_META_10[colIdx].mult));
+        showInstantError(u.digitErr(activeMeta[colIdx].short, val, Number(val) * activeMeta[colIdx].mult));
       } else {
         inputEl.classList.add('ok-cell');
         clearInstantErrorIfNoBlinks();
       }
       syncColumnLockState();
       updateNextActionBlink();
+    }
+
+    function onJunctionCommaInput(inp) {
+      const raw = inp.value || '';
+      const hasComma = raw.indexOf(',') !== -1;
+      inp.value = hasComma ? ',' : '';
+    }
+
+    function renderComboPrepArea() {
+      const modeLabels = {
+        prev: 'முன்னி (Previous Number)',
+        next: 'தொடரி (Next Number)',
+        asc: 'ஏறுவரிசை (Ascending Order)',
+        desc: 'இறங்குவரிசை (Descending Order)',
+        missing: 'விடுபட்ட எண் (Missing Number)',
+        odd: 'ஒற்றை எண் (Odd Numbers)',
+        even: 'இரட்டை எண் (Even Numbers)',
+        prime: 'பகா எண் (Prime Numbers)',
+        pattern: 'அமைப்பு (Number Pattern)'
+      };
+      const label = modeLabels[mboState.comboMode] || mboState.comboMode;
+
+      const cardsHtml = Array.from({ length: 9 }, function (_, idx) {
+        const isFixed = Boolean(mboState.comboFixedMask[idx]);
+        const draftVal = mboState.comboDraftInputs[idx] || '';
+        const expectedStr = String(mboState.comboExpectedNums[idx] ?? '');
+        let stateCls = '';
+        if (isFixed) {
+          stateCls = ' combo-fixed';
+        } else if (draftVal !== '') {
+          if (draftVal === expectedStr) {
+            stateCls = ' combo-ok';
+          } else if (!expectedStr.startsWith(draftVal)) {
+            stateCls = ' combo-err';
+          }
+        }
+        return `
+          <div class="combo-box-card${isFixed ? ' prefilled-card' : ''}">
+            <span class="input-spot-wrap">
+              <input type="text" id="comboPrepInp${idx}" class="combo-prep-input${stateCls}"
+                value="${draftVal}" ${isFixed ? 'readonly' : ''}
+                placeholder="${isFixed ? '' : '?'}"
+                oninput="onComboDraftInput(${idx}, this.value)" />
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="combo-prep-panel" id="comboPrepPanel">
+          <div class="combo-prep-header">
+            <span>${label}</span>
+            <span>${mboState.comboReadyForAdd ? '✓ Ready for Addition' : 'Fill blanks (No digit limit)'}</span>
+          </div>
+          <div class="combo-prep-grid">${cardsHtml}</div>
+        </div>
+      `;
     }
 
     function renderQuestionCells(digitsArr, rowTag, expPrefix) {
@@ -2232,41 +2932,46 @@
     }
 
     function renderOperation() {
+      syncComboDropdownUI();
+      const activeMeta = getActivePlaceMeta();
       const p = mboState.problems[mboState.op];
       buildProblemText(mboState.op, p);
       syncPromptVisibility();
       document.getElementById('mboPrompt').innerHTML = getPromptInstructionHtml(p);
 
+      const comboSectionEl = document.getElementById('comboPrepSection');
+      const showComboPrep = isSpinnerNineAddMode() && mboState.comboMode !== 'random';
+      if (comboSectionEl) {
+        comboSectionEl.innerHTML = showComboPrep ? renderComboPrepArea() : '';
+      }
+
       const area = document.getElementById('placeValueArea');
       if (mboState.op === 'div') {
         area.innerHTML = `
-          <div style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="background:#0f172a;border:3px solid #475569;border-radius:6px;padding:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span style="font-family:ui-monospace,monospace;font-size:1.22rem;font-weight:900;color:#fde68a;">
               ${p.n1} ÷ ${p.n2} =
             </span>
-            <input type="text" id="divQuotientInput" class="pv-input" style="width:150px;" placeholder="÷ ?"
+            <input type="text" id="divQuotientInput" class="pv-input" style="width:150px;" placeholder="?"
               oninput="onDivInstantCheck(this)" />
           </div>
         `;
         document.getElementById('mboFeedback').textContent = '';
+        autoFitAllNumberInputs();
         updateNextActionBlink();
         return;
       }
 
       const d1 = digits10(p.n1);
       const d2 = digits10(p.n2);
-      const d3 = digits10(p.n3 || 0);
-      const d4 = digits10(p.n4 || 0);
-      const d5 = digits10(p.n5 || 0);
-      const d6 = digits10(p.n6 || 0);
 
-      const headerCells = PLACE_META_10.map(function (m, idx) {
-        return `<th style="cursor:pointer;" onclick="highlightActiveColumn(${idx});">${m.short}</th>`;
+      const headerCells = activeMeta.map(function (m, idx) {
+        return `<th style="cursor:pointer;" title="${m.en} (${m.ta})" onclick="highlightActiveColumn(${idx});">${m.short}</th>`;
       }).join('');
 
-      const carryCells = PLACE_META_10.map(function (m, idx) {
+      const carryCells = activeMeta.map(function (m, idx) {
         if (idx === 9) {
-          return `<td style="color:#64748b;font-size:0.7rem;">—</td>`;
+          return `<td style="color:#cbd5e1;font-size:0.7rem;">—</td>`;
         }
         return `<td><span class="input-spot-wrap"><input type="text" maxlength="1" class="carry-input" id="carry${idx}" onfocus="highlightActiveColumn(${idx});" oninput="validateCarryAtIndex(${idx}, this)" /></span><span class="exp-sub" id="expCarry${idx}"></span></td>`;
       }).join('');
@@ -2279,23 +2984,30 @@
       const n2Cells = renderQuestionCells(d2, 'bot', 'expBot');
 
       const extraRowDefs = [
-        { countReq: 3, digits: d3, tag: 'third', exp: 'expThird' },
-        { countReq: 4, digits: d4, tag: 'fourth', exp: 'expFourth' },
-        { countReq: 5, digits: d5, tag: 'fifth', exp: 'expFifth' },
-        { countReq: 6, digits: d6, tag: 'sixth', exp: 'expSixth' }
+        { countReq: 3, numKey: 'n3', tag: 'third', exp: 'expThird' },
+        { countReq: 4, numKey: 'n4', tag: 'fourth', exp: 'expFourth' },
+        { countReq: 5, numKey: 'n5', tag: 'fifth', exp: 'expFifth' },
+        { countReq: 6, numKey: 'n6', tag: 'sixth', exp: 'expSixth' },
+        { countReq: 7, numKey: 'n7', tag: 'seventh', exp: 'expSeventh' },
+        { countReq: 8, numKey: 'n8', tag: 'eighth', exp: 'expEighth' },
+        { countReq: 9, numKey: 'n9', tag: 'ninth', exp: 'expNinth' }
       ];
 
       const addExtraRowsHtml = mboState.op === 'add'
         ? extraRowDefs
             .filter(function (rDef) { return mboState.addRowCount >= rDef.countReq; })
             .map(function (rDef) {
-              return `<tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(rDef.digits, rDef.tag, rDef.exp)}</tr>`;
+              const rowDigits = digits10(p[rDef.numKey] || 0);
+              return `<tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(rowDigits, rDef.tag, rDef.exp)}</tr>`;
             })
             .join('')
         : '';
 
       const ansInputCells = digits10(p.ans).map(function (_, idx) {
-        return `<td><span class="input-spot-wrap"><input type="text" maxlength="1" class="pv-input" id="pv${idx}" onmousedown="onPvInputMouseDown(event, ${idx}, this)" onfocus="onPvInputFocus(${idx}, this)" oninput="validateDigitAtIndex(${idx}, this)" /></span><span class="exp-sub" id="expAns${idx}"></span></td>`;
+        const commaBoxHtml = idx < 9
+          ? `<input type="text" maxlength="1" id="commaJunc${idx}" class="ans-junction-comma-box" aria-label="Comma after ${activeMeta[idx].short}" oninput="onJunctionCommaInput(this)" />`
+          : '';
+        return `<td class="ans-row-td"><span class="input-spot-wrap"><input type="text" maxlength="1" class="pv-input" id="pv${idx}" onmousedown="onPvInputMouseDown(event, ${idx}, this)" onfocus="onPvInputFocus(${idx}, this)" oninput="validateDigitAtIndex(${idx}, this)" /></span><span class="exp-sub" id="expAns${idx}"></span>${commaBoxHtml}</td>`;
       }).join('');
 
       area.innerHTML = `
@@ -2325,6 +3037,7 @@
         </table>
       `;
       document.getElementById('mboFeedback').textContent = '';
+      autoFitAllNumberInputs();
       highlightActiveColumn(mboState.activeColIdx);
     }
 
@@ -2375,9 +3088,19 @@
               cr.disabled = false;
               cr.classList.remove('error-blink', 'ok-carry', 'wrong-carry', 'locked-col');
             }
+            const cJunc = document.getElementById(`commaJunc${i}`);
+            if (cJunc) cJunc.value = '';
           }
         }
       }
+
+      if (isSpinnerNineAddMode() && mboState.comboMode !== 'random') {
+        mboState.comboReadyForAdd = false;
+        mboState.comboDraftInputs = mboState.comboExpectedNums.map(function (val, idx) {
+          return mboState.comboFixedMask[idx] ? String(val) : '';
+        });
+      }
+
       mboState.beadsCounts = Array(10).fill(0);
       mboState.carryBeadsCounts = Array(10).fill(0);
       mboState.roundingRodIdx = -1;
@@ -2391,83 +3114,7 @@
         cell.classList.remove('digit-added', 'error-blink');
       });
       document.getElementById('mboFeedback').textContent = '';
-      highlightActiveColumn(mboState.activeColIdx);
-    }
-
-    function checkCurrentOperation() {
-      const u = t();
-      const p = mboState.problems[mboState.op];
-      buildProblemText(mboState.op, p);
-      let userVal = NaN;
-
-      if (mboState.op === 'div') {
-        userVal = Number(document.getElementById('divQuotientInput').value);
-      } else {
-        if (mboState.op === 'add') {
-          const expectedCarries = getExpectedCarriesAdd(p);
-          for (let c = 0; c < 9; c++) {
-            const crEl = document.getElementById(`carry${c}`);
-            const cVal = crEl ? (crEl.value || '') : '';
-            if (cVal && Number(cVal) !== expectedCarries[c]) {
-              if (crEl) crEl.classList.add('wrong-carry', 'error-blink');
-              highlightActiveColumn(c);
-              showInstantError(u.carryShortErr(PLACE_META_10[c].short));
-              mboState.solvedOps[mboState.op] = false;
-              updateScoreLabel();
-              return;
-            }
-          }
-        }
-
-        const combined = Array.from({ length: 10 }, function (_, i) {
-          const el = document.getElementById(`pv${i}`);
-          return el ? (el.value || '0') : '0';
-        }).join('');
-        userVal = Number(combined);
-
-        let firstWrongIdx = -1;
-        const expectedDigits = digits10(p.ans);
-        for (let i = 9; i >= 0; i--) {
-          const el = document.getElementById(`pv${i}`);
-          const typed = el ? (el.value || '') : '';
-          const isOptionalLeadingZero = typed === '' && expectedDigits[i] === '0' && userVal === p.ans;
-          if (typed !== expectedDigits[i] && !isOptionalLeadingZero) {
-            firstWrongIdx = i;
-            if (el) {
-              el.classList.remove('ok-cell');
-              el.classList.add('wrong-cell', 'error-blink');
-            }
-          }
-        }
-
-        if (firstWrongIdx >= 0 && userVal !== p.ans) {
-          highlightActiveColumn(firstWrongIdx);
-          showInstantError(u.colShortErr(PLACE_META_10[firstWrongIdx].short));
-          mboState.solvedOps[mboState.op] = false;
-          updateScoreLabel();
-          return;
-        }
-      }
-
-      if (!isNaN(userVal) && userVal === p.ans) {
-        mboState.solvedOps[mboState.op] = true;
-        document.getElementById('mboFeedback').style.color = '#4ade80';
-        document.getElementById('mboFeedback').textContent = `✓ ${p.ans}`;
-      } else {
-        mboState.solvedOps[mboState.op] = false;
-        showInstantError(u.checkBlinkMsg);
-      }
-      updateScoreLabel();
-      updateNextActionBlink();
-    }
-
-    function updateScoreLabel() {
-      const ops = ['add', 'sub', 'mul', 'div'];
-      const solvedCount = ops.filter(function (k) { return mboState.solvedOps[k] === true; }).length;
-      const pct = Math.round((solvedCount / ops.length) * 100);
-      document.getElementById('stepCounter').textContent = `${solvedCount}/4`;
-      document.getElementById('mboScoreLabel').textContent = `${pct}%`;
-      return pct;
+      renderOperation();
     }
 
     function runTts() {
@@ -2501,7 +3148,7 @@
         const txt = e.results[0][0].transcript || '';
         mboState.sttCount++;
         mboState.sttTexts.push(txt);
-        out.textContent = `${u.heardPrefix} ${txt}`;
+        out.textContent = txt;
         updateChecklistUI();
       };
       rec.onerror = function () {
@@ -2516,7 +3163,6 @@
     async function toggleAudioRec() {
       const u = t();
       const btn = document.getElementById('recBtn');
-      const topBtn = document.getElementById('topRecBtn');
       if (!mboState.isRecording) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -2532,8 +3178,7 @@
           };
           mboState.mediaRecorder.start();
           mboState.isRecording = true;
-          btn.textContent = u.recStop;
-          if (topBtn) topBtn.textContent = u.recStop;
+          if (btn) btn.textContent = u.recStop;
         } catch (err) {
           mboState.audioBlob = new Blob(['audio-fallback'], { type: 'audio/webm' });
           updateChecklistUI();
@@ -2541,8 +3186,7 @@
       } else {
         try { mboState.mediaRecorder.stop(); } catch (e) {}
         mboState.isRecording = false;
-        btn.textContent = u.recStart;
-        if (topBtn) topBtn.textContent = u.recStart;
+        if (btn) btn.textContent = u.recStart;
       }
     }
 
@@ -2553,112 +3197,30 @@
       const doneCount = (ttsOk ? 1 : 0) + (sttOk ? 1 : 0) + (recOk ? 1 : 0);
 
       const sumEl = document.getElementById('checklistSummaryLabel');
-      if (sumEl) sumEl.textContent = `✓ ${doneCount}/3`;
+      if (sumEl) sumEl.textContent = `${doneCount}/3`;
 
-      document.getElementById('topTtsBtn').classList.toggle('done-voice', ttsOk);
-      document.getElementById('topSttBtn').classList.toggle('done-voice', sttOk);
-      document.getElementById('topRecBtn').classList.toggle('done-voice', recOk);
+      const drawerTtsBtn = document.getElementById('drawerTtsBtn');
+      const drawerSttBtn = document.getElementById('drawerSttBtn');
+      const recBtn = document.getElementById('recBtn');
+      if (drawerTtsBtn) drawerTtsBtn.classList.toggle('done-voice', ttsOk);
+      if (drawerSttBtn) drawerSttBtn.classList.toggle('done-voice', sttOk);
+      if (recBtn) recBtn.classList.toggle('done-voice', recOk);
 
-      document.getElementById('chkTts').classList.toggle('done', ttsOk);
-      document.getElementById('chkTtsVal').textContent = ttsOk ? `${mboState.ttsCount}` : '0';
+      const chkTts = document.getElementById('chkTts');
+      const chkStt = document.getElementById('chkStt');
+      const chkRec = document.getElementById('chkRec');
+      const chkTtsVal = document.getElementById('chkTtsVal');
+      const chkSttVal = document.getElementById('chkSttVal');
+      const chkRecVal = document.getElementById('chkRecVal');
 
-      document.getElementById('chkStt').classList.toggle('done', sttOk);
-      document.getElementById('chkSttVal').textContent = sttOk ? `${mboState.sttCount}` : '0';
+      if (chkTts) chkTts.classList.toggle('done', ttsOk);
+      if (chkTtsVal) chkTtsVal.textContent = ttsOk ? `${mboState.ttsCount}` : '0';
 
-      document.getElementById('chkRec').classList.toggle('done', recOk);
-      document.getElementById('chkRecVal').textContent = recOk ? '✓' : '0';
-    }
+      if (chkStt) chkStt.classList.toggle('done', sttOk);
+      if (chkSttVal) chkSttVal.textContent = sttOk ? `${mboState.sttCount}` : '0';
 
-    async function blobToBase64(blob) {
-      return await new Promise(function (resolve) {
-        const reader = new FileReader();
-        reader.onloadend = function () { resolve(String(reader.result || '')); };
-        reader.readAsDataURL(blob);
-      });
-    }
-
-    function formatElapsed() {
-      const sec = Math.max(1, Math.floor((Date.now() - mboState.startTime) / 1000));
-      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-    }
-
-    async function submitMboResult() {
-      const u = t();
-      const pct = updateScoreLabel();
-      const isAdmin = mboCtx.stuId === MBO_CONFIG.ADMIN_CODE;
-
-      if (!isAdmin && pct < MBO_CONFIG.PASS_SCORE) {
-        alert(u.needAllOps(pct));
-        return;
-      }
-      if (mboState.ttsCount < 1 || mboState.sttCount < 1 || !mboState.audioBlob) {
-        alert(u.needVoice);
-        return;
-      }
-
-      document.getElementById('mboSubmitStatus').textContent = u.uploading;
-
-      let screenshotUrl = '';
-      let audioUrl = '';
-
-      try {
-        if (typeof html2canvas === 'function') {
-          const canvas = await html2canvas(document.getElementById('mboRoot'));
-          const shotRes = await fetch(MBO_CONFIG.GAS_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'uploadMedia',
-              fileName: `${mboCtx.stuId}_${MBO_CONFIG.GAME_CODE}_${MBO_CONFIG.LEVEL_CODE}_D${mboCtx.dayNo}_${Date.now()}.png`,
-              mimeType: 'image/png',
-              base64: canvas.toDataURL('image/png')
-            })
-          }).then(function (r) { return r.json(); });
-          if (shotRes && shotRes.ok) screenshotUrl = shotRes.url;
-        }
-
-        if (mboState.audioBlob) {
-          const b64 = await blobToBase64(mboState.audioBlob);
-          const audRes = await fetch(MBO_CONFIG.GAS_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'uploadMedia',
-              fileName: `${mboCtx.stuId}_${MBO_CONFIG.GAME_CODE}_${MBO_CONFIG.LEVEL_CODE}_D${mboCtx.dayNo}_${Date.now()}.webm`,
-              mimeType: 'audio/webm',
-              base64: b64
-            })
-          }).then(function (r) { return r.json(); });
-          if (audRes && audRes.ok) audioUrl = audRes.url;
-        }
-
-        await fetch(MBO_CONFIG.GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'submitGameResult',
-            stuId: mboCtx.stuId,
-            shortCode: mboCtx.shortCode,
-            name: mboCtx.name,
-            std: mboCtx.std,
-            gameCode: MBO_CONFIG.GAME_CODE,
-            level: MBO_CONFIG.LEVEL_CODE,
-            dayNo: mboCtx.dayNo,
-            score: pct,
-            usedTime: formatElapsed(),
-            ttsCount: mboState.ttsCount,
-            sttCount: mboState.sttCount,
-            sttTexts: mboState.sttTexts.join(' | '),
-            audioUrl: audioUrl,
-            screenshotUrl: screenshotUrl
-          })
-        });
-      } catch (err) {
-        console.warn('Submit note:', err);
-      }
-
-      document.getElementById('mboSubmitStatus').textContent = u.submittedMsg(pct);
-      alert(u.submittedMsg(pct));
+      if (chkRec) chkRec.classList.toggle('done', recOk);
+      if (chkRecVal) chkRecVal.textContent = recOk ? '1' : '0';
     }
 
     function goHome() {
