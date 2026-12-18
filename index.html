@@ -343,6 +343,12 @@
       border-color: #38bdf8;
     }
 
+    .mode-toggle-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+
     .btn {
       background: var(--bg-panel);
       border: 2.5px solid var(--border);
@@ -519,14 +525,14 @@
       border-radius: 4px;
       color: #fde047;
       font-family: ui-monospace, monospace;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 900;
       line-height: 1;
       text-align: center;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 1px 0 0 0;
+      padding: 0;
       outline: none;
       z-index: 15;
       opacity: 1;
@@ -1220,6 +1226,8 @@
 
 
 
+
+
 <!-- Part 3 -->
   <script>
     const MBO_CONFIG = {
@@ -1380,6 +1388,7 @@
       buildBeadsStand();
       syncLangToggleUI();
       syncNumberSystemToggleUI();
+      syncSpinnerNineLocks();
       syncModeToggleUI();
       syncComboDropdownUI();
       syncTopNumberBoxesFromMode(false);
@@ -1397,6 +1406,36 @@
 
     function isFillInTopComboMode() {
       return isSpinnerNineAddMode() && ['missing', 'odd', 'even', 'prime', 'pattern', 'multiples', 'skip'].includes(mboState.comboMode);
+    }
+
+    function syncSpinnerNineLocks() {
+      const lockNine = Number(mboState.addRowCount) === 9;
+
+      // 1. Force Computer mode & disable Computer/User toggle when spinner is 9
+      const modeBtn = document.getElementById('modeToggleBtn');
+      if (lockNine) {
+        mboState.questionMode = 'computer';
+      }
+      if (modeBtn) {
+        modeBtn.disabled = lockNine;
+        modeBtn.title = lockNine
+          ? 'Computer mode only when spinner is 9'
+          : 'Toggle Input Mode';
+      }
+
+      // 2. Disable Subtraction (-), Multiplication (x), Division (/) when spinner is 9
+      const opSel = document.getElementById('opSelect');
+      if (opSel) {
+        if (lockNine && mboState.op !== 'add') {
+          mboState.op = 'add';
+          opSel.value = 'add';
+        }
+        Array.from(opSel.options).forEach(function (opt) {
+          if (opt.value === 'sub' || opt.value === 'mul' || opt.value === 'div') {
+            opt.disabled = lockNine;
+          }
+        });
+      }
     }
 
     function syncTopComboReplacementUI() {
@@ -1467,6 +1506,7 @@
     }
 
     function syncComboDropdownUI() {
+      syncSpinnerNineLocks();
       const sel = document.getElementById('comboSelect');
       if (!sel) return;
       const show = isSpinnerNineAddMode();
@@ -1542,7 +1582,6 @@
         for (let i = 0; i < 9; i++) {
           expected.push(startVal + i * diffVal);
         }
-        // Always reveal 2 consecutive numbers so the pattern step is clear
         const pairStart = randInt(0, 7);
         fixedMask[pairStart] = true;
         fixedMask[pairStart + 1] = true;
@@ -1552,7 +1591,6 @@
         for (let i = 0; i < 9; i++) {
           expected.push((startMult + i) * base);
         }
-        // Reveal first 2 consecutive multiples so students see the table clearly
         fixedMask[0] = true;
         fixedMask[1] = true;
       } else if (mode === 'skip') {
@@ -1562,7 +1600,6 @@
         for (let i = 0; i < 9; i++) {
           expected.push(startVal + i * skipStep);
         }
-        // Reveal first 2 consecutive numbers so students see the skip step clearly
         fixedMask[0] = true;
         fixedMask[1] = true;
       } else {
@@ -1797,10 +1834,16 @@
         selectOperation('add');
       }
 
+      if (parsed === 9) {
+        mboState.questionMode = 'computer';
+      }
+
       mboState.comboReadyForAdd = false;
       mboState.comboExpectedNums = [];
       mboState.comboFixedMask = Array(9).fill(false);
       mboState.comboDraftInputs = Array(9).fill('');
+      syncSpinnerNineLocks();
+      syncModeToggleUI();
       syncComboDropdownUI();
       populateRandomAddNumbersForRowCount(parsed);
       mboState.clickedDigitKeys = {};
@@ -1940,12 +1983,22 @@
     function syncModeToggleUI() {
       const btn = document.getElementById('modeToggleBtn');
       if (!btn) return;
+      const lockNine = Number(mboState.addRowCount) === 9;
+      if (lockNine) {
+        mboState.questionMode = 'computer';
+      }
       const isUser = mboState.questionMode === 'user';
       btn.classList.toggle('user-mode', isUser);
       btn.textContent = isUser ? '✍️' : '💻';
+      btn.disabled = lockNine;
     }
 
     function setQuestionInputMode(mode) {
+      if (Number(mboState.addRowCount) === 9 && mode === 'user') {
+        mboState.questionMode = 'computer';
+        syncModeToggleUI();
+        return;
+      }
       mboState.questionMode = mode === 'user' ? 'user' : 'computer';
       syncModeToggleUI();
       mboState.comboReadyForAdd = false;
@@ -1974,6 +2027,10 @@
     }
 
     function toggleQuestionInputMode() {
+      if (Number(mboState.addRowCount) === 9) {
+        syncSpinnerNineLocks();
+        return;
+      }
       setQuestionInputMode(mboState.questionMode === 'computer' ? 'user' : 'computer');
     }
 
@@ -2008,11 +2065,6 @@
       syncRightPanelUI();
     }
   </script>
-
-
-
-
-
 
 
 
@@ -2799,11 +2851,15 @@
     }
 
     function selectOperation(opName) {
+      if (Number(mboState.addRowCount) === 9 && opName !== 'add') {
+        opName = 'add';
+      }
       mboState.op = opName;
       const sel = document.getElementById('opSelect');
       if (sel && sel.value !== opName) {
         sel.value = opName;
       }
+      syncSpinnerNineLocks();
       syncComboDropdownUI();
       syncTopNumberBoxesFromMode(false);
       syncTopComboReplacementUI();
