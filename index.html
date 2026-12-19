@@ -173,7 +173,7 @@
       margin: 0;
     }
 
-    .combo-select {
+.combo-select {
       height: 28px;
       background: #1e1b4b;
       border: 2.5px solid #a78bfa;
@@ -185,7 +185,7 @@
       cursor: pointer;
       outline: none;
       flex-shrink: 0;
-      max-width: 185px;
+      max-width: 240px;
       opacity: 1;
     }
 
@@ -525,7 +525,7 @@
       border-radius: 4px;
       color: #fde047;
       font-family: ui-monospace, monospace;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 900;
       line-height: 1;
       text-align: center;
@@ -1100,6 +1100,8 @@
 
 
 
+
+
 <!-- Part 2 -->
 <body>
   <div class="shell" id="mboRoot">
@@ -1125,20 +1127,21 @@
           <button type="button" class="spinner-step-btn" id="rowIncBtn" onclick="stepAddRowCount(1)" aria-label="Increase rows">+</button>
         </div>
 
-        <select id="comboSelect" class="combo-select combo-hidden" onchange="onComboSelectChange(this.value)" title="Addition Combination">
-          <option value="random" selected>குலுக்கல்</option>
-          <option value="prev">முன்னி</option>
-          <option value="next">தொடரி</option>
-          <option value="asc">ஏறுவரிசை</option>
-          <option value="desc">இறங்குவரிசை</option>
-          <option value="missing">விடுபட்ட எண்</option>
-          <option value="odd">ஒற்றை எண்</option>
-          <option value="even">இரட்டை எண்</option>
-          <option value="prime">பகா எண்</option>
-          <option value="pattern">அமைப்பு</option>
-          <option value="multiples">மடங்குகள்</option>
-          <option value="skip">தாவி எண்ணுதல்</option>
+<select id="comboSelect" class="combo-select combo-hidden" onchange="onComboSelectChange(this.value)" title="Addition Combination">
+          <option value="random" data-en="Random" data-ta="குலுக்கல்" selected>Random</option>
+          <option value="prev" data-en="Predecessor" data-ta="முன்னி">Predecessor</option>
+          <option value="next" data-en="Successor" data-ta="தொடரி">Successor</option>
+          <option value="asc" data-en="Ascending Order" data-ta="ஏறுவரிசை">Ascending Order</option>
+          <option value="desc" data-en="Descending Order" data-ta="இறங்குவரிசை">Descending Order</option>
+          <option value="missing" data-en="Missing Number" data-ta="விடுபட்ட எண்">Missing Number</option>
+          <option value="odd" data-en="Odd Numbers" data-ta="ஒற்றை எண்">Odd Numbers</option>
+          <option value="even" data-en="Even Numbers" data-ta="இரட்டை எண்">Even Numbers</option>
+          <option value="prime" data-en="Prime Numbers" data-ta="பகா எண்">Prime Numbers</option>
+          <option value="pattern" data-en="Number Pattern" data-ta="அமைப்பு">Number Pattern</option>
+          <option value="multiples" data-en="Multiples" data-ta="மடங்குகள்">Multiples</option>
+          <option value="skip" data-en="Skip Counting" data-ta="தாவி எண்ணுதல்">Skip Counting</option>
         </select>
+
 
         <div class="user-top-inputs" id="userTopInputs">
           <span class="input-spot-wrap" data-slot="1"><input type="text" id="userNum1" class="top-num-input" placeholder="1" oninput="onTopUserNumbersChange()" /></span>
@@ -1174,10 +1177,10 @@
 
     <div class="workspace right-collapsed" id="mboWorkspace">
       <div class="card">
+        <div id="comboPrepSection"></div>
+
         <div class="aligned-calc-wrap main-area-collapsed" id="alignedCalcWrap">
           <div class="aligned-calc-inner">
-            <div id="comboPrepSection"></div>
-
             <div class="beads-stand">
               <div class="beads-rods" id="beadsRodsArea"></div>
             </div>
@@ -1266,24 +1269,40 @@
       return mboState.numberSystem === 'intl' ? PLACE_META_10_INTL : PLACE_META_10_INDIAN;
     }
 
+    function formatNumberBySystem(numOrStr, sys) {
+      const cleaned = String(numOrStr ?? '').replace(/[^0-9]/g, '');
+      if (cleaned === '') return '';
+      const normalized = cleaned.replace(/^0+/, '') || '0';
+      const activeSys = sys || mboState.numberSystem;
+      if (normalized.length <= 3) return normalized;
+
+      if (activeSys === 'intl') {
+        return normalized.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+      const lastThree = normalized.slice(-3);
+      const rest = normalized.slice(0, -3);
+      const groupedRest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+      return `${groupedRest},${lastThree}`;
+    }
+
     const UI_TEXT = {
       en: {
-        recStop: '⏹',
-        recStart: '⏺',
-        listening: '...',
-        heardPrefix: '',
-        sttRecorded: 'OK',
-        sttCaptured: 'OK',
-        newSumMsg: 'OK',
-        okMsg: 'OK',
-        exactQMsg: 'OK',
-        contTypeMsg: '...',
-        usedOneChance: (boxName) => `${boxName}: 1`,
-        rightBlocked: (col) => `${col} 1st`,
-        unclickedNonZeroBlocked: (col) => `${col}`,
-        carryErr: (col, val, expVal) => `${col}: ${val}!=${expVal}`,
-        digitErr: (col, val, expVal) => `${col}: ${val}!=${expVal}`,
-        divErr: (val) => `/: ${val}!=`
+        recStop: 'Stop',
+        recStart: 'Record',
+        listening: 'Listening...',
+        heardPrefix: 'Heard: ',
+        sttRecorded: 'Recorded',
+        sttCaptured: 'Captured',
+        newSumMsg: 'New problem ready',
+        okMsg: 'Correct',
+        exactQMsg: 'Exact quotient',
+        contTypeMsg: 'Keep typing...',
+        usedOneChance: (boxName) => `${boxName}: 1 attempt used`,
+        rightBlocked: (col) => `Complete ${col} first`,
+        unclickedNonZeroBlocked: (col) => `Click non-zero digits in ${col}`,
+        carryErr: (col, val, expVal) => `${col} carry: ${val} != ${expVal}`,
+        digitErr: (col, val, expVal) => `${col}: ${val} != ${expVal}`,
+        divErr: (val) => `Quotient: ${val} mismatch`
       },
       ta: {
         recStop: '⏹',
@@ -1292,7 +1311,7 @@
         heardPrefix: '',
         sttRecorded: 'OK',
         sttCaptured: 'OK',
-        newSumMsg: 'OK',
+        newSumMsg: '',
         okMsg: 'OK',
         exactQMsg: 'OK',
         contTypeMsg: '...',
@@ -1347,16 +1366,16 @@
     function autoFitNumberInputWidth(inp, minPx = 28, extraPadPx = 16) {
       if (!inp) return;
       const textLen = Math.max((inp.value || '').length, (inp.placeholder || '').length, 1);
-      const computedPx = Math.max(minPx, textLen * 12 + extraPadPx);
+      const computedPx = Math.max(minPx, textLen * 10 + extraPadPx);
       inp.style.width = `${computedPx}px`;
     }
 
     function autoFitAllNumberInputs() {
       for (let i = 1; i <= 9; i++) {
-        autoFitNumberInputWidth(document.getElementById(`userNum${i}`), 28, 16);
+        autoFitNumberInputWidth(document.getElementById(`userNum${i}`), 32, 18);
       }
       for (let c = 0; c < 9; c++) {
-        autoFitNumberInputWidth(document.getElementById(`comboPrepInp${c}`), 56, 18);
+        autoFitNumberInputWidth(document.getElementById(`comboPrepInp${c}`), 62, 18);
       }
     }
 
@@ -1371,6 +1390,7 @@
     function toggleNumberSystem() {
       mboState.numberSystem = mboState.numberSystem === 'indian' ? 'intl' : 'indian';
       syncNumberSystemToggleUI();
+      syncTopNumberBoxesFromMode(true);
       buildBeadsStand();
       renderOperation();
     }
@@ -1408,10 +1428,13 @@
       return isSpinnerNineAddMode() && ['missing', 'odd', 'even', 'prime', 'pattern', 'multiples', 'skip'].includes(mboState.comboMode);
     }
 
+    function isSpinnerNineComboGateActive() {
+      return isSpinnerNineAddMode() && mboState.comboMode !== 'random' && !mboState.comboReadyForAdd;
+    }
+
     function syncSpinnerNineLocks() {
       const lockNine = Number(mboState.addRowCount) === 9;
 
-      // 1. Force Computer mode & disable Computer/User toggle when spinner is 9
       const modeBtn = document.getElementById('modeToggleBtn');
       if (lockNine) {
         mboState.questionMode = 'computer';
@@ -1423,7 +1446,6 @@
           : 'Toggle Input Mode';
       }
 
-      // 2. Disable Subtraction (-), Multiplication (x), Division (/) when spinner is 9
       const opSel = document.getElementById('opSelect');
       if (opSel) {
         if (lockNine && mboState.op !== 'add') {
@@ -1459,7 +1481,7 @@
           topComboHost.style.display = 'inline-flex';
           topComboHost.innerHTML = renderComboPrepArea();
           for (let c = 0; c < 9; c++) {
-            autoFitNumberInputWidth(document.getElementById(`comboPrepInp${c}`), 56, 18);
+            autoFitNumberInputWidth(document.getElementById(`comboPrepInp${c}`), 62, 18);
           }
         } else {
           topComboHost.style.display = 'none';
@@ -1468,15 +1490,10 @@
       }
 
       if (mainToggleBtn) {
-        if (replaceTop && !mboState.comboReadyForAdd) {
-          mainToggleBtn.disabled = true;
-          mainToggleBtn.style.opacity = '0.45';
-          mainToggleBtn.style.cursor = 'not-allowed';
-        } else {
-          mainToggleBtn.disabled = false;
-          mainToggleBtn.style.opacity = '1';
-          mainToggleBtn.style.cursor = 'pointer';
-        }
+        const lockExpand = isSpinnerNineComboGateActive();
+        mainToggleBtn.disabled = lockExpand;
+        mainToggleBtn.style.opacity = lockExpand ? '0.45' : '1';
+        mainToggleBtn.style.cursor = lockExpand ? 'not-allowed' : 'pointer';
       }
     }
 
@@ -1524,11 +1541,15 @@
       const p = mboState.problems.add;
       const arr = [];
       for (let i = 1; i <= 9; i++) {
-        const el = document.getElementById(`userNum${i}`);
-        if (el && el.value !== '') {
-          arr.push(Number(el.value.replace(/[^0-9]/g, '')) || 0);
+        if (isSpinnerNineAddMode() && p) {
+          arr.push(Number(p[`n${i}`]) || 0);
         } else {
-          arr.push(p ? (Number(p[`n${i}`]) || 0) : 0);
+          const el = document.getElementById(`userNum${i}`);
+          if (el && el.value !== '') {
+            arr.push(Number(el.value.replace(/[^0-9]/g, '')) || 0);
+          } else {
+            arr.push(p ? (Number(p[`n${i}`]) || 0) : 0);
+          }
         }
       }
       return arr;
@@ -1548,12 +1569,12 @@
       } else if (mode === 'desc') {
         expected = cleanSrc.slice().sort(function (a, b) { return b - a; });
       } else if (mode === 'missing') {
-        const step = 2;
-        const startEven = randInt(50, 490) * 2;
+        const startNum = randInt(10, 980);
         for (let i = 0; i < 9; i++) {
-          expected.push(startEven + i * step);
-          fixedMask[i] = (i % 2 === 0);
+          expected.push(startNum + i);
         }
+        fixedMask[0] = true;
+        fixedMask[8] = true;
       } else if (mode === 'odd') {
         const startOdd = randInt(5, 490) * 2 + 1;
         for (let i = 0; i < 9; i++) {
@@ -1569,11 +1590,14 @@
         fixedMask[0] = true;
         fixedMask[8] = true;
       } else if (mode === 'prime') {
-        let curP = nextPrimeAfter(randInt(1, 150));
-        for (let i = 0; i < 9; i++) {
-          expected.push(curP);
-          curP = nextPrimeAfter(curP);
-        }
+        const primesUnder100 = [
+          2, 3, 5, 7, 11, 13, 17, 19, 23, 29,
+          31, 37, 41, 43, 47, 53, 59, 61, 67, 71,
+          73, 79, 83, 89, 97
+        ];
+        const maxStartIdx = primesUnder100.length - 9;
+        const startIdx = randInt(0, maxStartIdx);
+        expected = primesUnder100.slice(startIdx, startIdx + 9);
         fixedMask[0] = true;
         fixedMask[8] = true;
       } else if (mode === 'pattern') {
@@ -1645,47 +1669,63 @@
       mboState.comboFixedMask = built.fixedMask;
       mboState.comboDraftInputs = built.drafts;
       mboState.comboReadyForAdd = false;
-      mboState.mainAreaCollapsed = isFillInTopComboMode() ? true : false;
+      mboState.mainAreaCollapsed = isFillInTopComboMode() ? true : mboState.mainAreaCollapsed;
       syncTopNumberBoxesFromMode(true);
       syncTopComboReplacementUI();
       syncMainCalcAreaUI();
       renderOperation();
     }
 
+    function normalizeNumericStr(raw) {
+      const digitsOnly = String(raw || '').replace(/[^0-9]/g, '');
+      if (digitsOnly === '') return '';
+      const stripped = digitsOnly.replace(/^0+/, '');
+      return stripped === '' ? '0' : stripped;
+    }
+
     function onComboDraftInput(idx, rawVal) {
       if (mboState.comboFixedMask[idx]) return;
       const cleaned = String(rawVal || '').replace(/[^0-9]/g, '').trim();
       mboState.comboDraftInputs[idx] = cleaned;
+      const normalizedDraft = normalizeNumericStr(cleaned);
+
       const expectedList = mboState.comboExpectedNums || [];
-      const expectedStr = String(expectedList[idx] ?? '').trim();
+      const expectedStr = normalizeNumericStr(expectedList[idx] ?? '');
       const inpEl = document.getElementById(`comboPrepInp${idx}`);
 
       if (inpEl) {
-        if (inpEl.value !== cleaned) inpEl.value = cleaned;
-        autoFitNumberInputWidth(inpEl, 56, 18);
+        const formatted = formatNumberBySystem(cleaned);
+        if (inpEl.value !== formatted) inpEl.value = formatted;
+        autoFitNumberInputWidth(inpEl, 62, 18);
         inpEl.classList.remove('combo-ok', 'combo-err');
         if (cleaned !== '' && expectedStr !== '') {
-          if (cleaned === expectedStr) {
+          if (normalizedDraft === expectedStr) {
             inpEl.classList.add('combo-ok');
-          } else if (!expectedStr.startsWith(cleaned)) {
+          } else if (!expectedStr.startsWith(normalizedDraft)) {
             inpEl.classList.add('combo-err');
           }
         }
       }
 
       const allMatch = expectedList.length === 9 && expectedList.every(function (expNum, i) {
-        return String(mboState.comboDraftInputs[i] || '').trim() === String(expNum).trim();
+        const actualNorm = mboState.comboFixedMask[i]
+          ? normalizeNumericStr(expNum)
+          : normalizeNumericStr(mboState.comboDraftInputs[i]);
+        return actualNorm !== '' && actualNorm === normalizeNumericStr(expNum);
       });
 
       if (allMatch) {
         const pAdd = mboState.problems.add;
         if (pAdd) {
           for (let i = 0; i < 9; i++) {
-            pAdd[`n${i + 1}`] = Number(mboState.comboDraftInputs[i]) || 0;
+            const rawCell = mboState.comboFixedMask[i]
+              ? expectedList[i]
+              : mboState.comboDraftInputs[i];
+            pAdd[`n${i + 1}`] = Number(normalizeNumericStr(rawCell)) || 0;
             const topEl = document.getElementById(`userNum${i + 1}`);
             if (topEl) {
-              topEl.value = String(pAdd[`n${i + 1}`]);
-              autoFitNumberInputWidth(topEl, 28, 16);
+              topEl.value = formatNumberBySystem(pAdd[`n${i + 1}`]);
+              autoFitNumberInputWidth(topEl, 32, 18);
             }
           }
           buildProblemText('add', pAdd);
@@ -1696,10 +1736,21 @@
         mboState.usedCarryBoxes = {};
         resetBeadsStand();
         syncTopComboReplacementUI();
+        syncMainCalcAreaUI();
         renderOperation();
       } else {
         updateNextActionBlink();
       }
+    }
+
+    function syncComboOptionLanguage() {
+      const sel = document.getElementById('comboSelect');
+      if (!sel) return;
+      const isTa = mboState.lang === 'ta';
+      Array.from(sel.options).forEach(function (opt) {
+        const label = isTa ? opt.getAttribute('data-ta') : opt.getAttribute('data-en');
+        if (label) opt.textContent = label;
+      });
     }
 
     function syncLangToggleUI() {
@@ -1708,6 +1759,7 @@
       const isTa = mboState.lang === 'ta';
       btn.classList.toggle('ta-lang', isTa);
       btn.textContent = isTa ? 'த' : 'EN';
+      syncComboOptionLanguage();
     }
 
     function setUiLanguage(langCode) {
@@ -1897,9 +1949,9 @@
           el.value = '';
         } else {
           const v = vals[i - 1];
-          el.value = v ? String(v) : '0';
+          el.value = formatNumberBySystem(v || 0);
         }
-        autoFitNumberInputWidth(el, 28, 16);
+        autoFitNumberInputWidth(el, 32, 18);
       }
       updateNextActionBlink();
     }
@@ -1922,10 +1974,11 @@
           p[`n${i}`] = 0;
           continue;
         }
-        const cleaned = (el.value || '').replace(/[^0-9]/g, '').slice(0, 10);
-        if (el.value !== cleaned) el.value = cleaned;
-        autoFitNumberInputWidth(el, 28, 16);
-        p[`n${i}`] = Number(cleaned) || 0;
+        const digitsOnly = (el.value || '').replace(/[^0-9]/g, '').slice(0, 10);
+        const formatted = formatNumberBySystem(digitsOnly);
+        if (el.value !== formatted) el.value = formatted;
+        autoFitNumberInputWidth(el, 32, 18);
+        p[`n${i}`] = Number(digitsOnly) || 0;
       }
 
       if (mboState.op === 'sub' && p.n1 < p.n2) {
@@ -2005,6 +2058,7 @@
       mboState.comboDraftInputs = Array(9).fill('');
       if (mboState.questionMode === 'computer') {
         generateAllProblems();
+        syncTopNumberBoxesFromMode(true);
         if (isSpinnerNineAddMode() && mboState.comboMode !== 'random') {
           mboState.comboSourceNums = getTopBarNumbers9();
           const built = buildComboSequenceAndMask(mboState.comboMode, mboState.comboSourceNums);
@@ -2016,10 +2070,10 @@
         mboState.clickedDigitKeys = {};
         mboState.usedAnsBoxes = {};
         mboState.usedCarryBoxes = {};
+        syncTopNumberBoxesFromMode(false);
       }
-      mboState.mainAreaCollapsed = isFillInTopComboMode() ? true : mboState.mainAreaCollapsed;
+      mboState.mainAreaCollapsed = isSpinnerNineComboGateActive() ? true : mboState.mainAreaCollapsed;
       syncPromptVisibility();
-      syncTopNumberBoxesFromMode(false);
       syncTopComboReplacementUI();
       syncMainCalcAreaUI();
       resetBeadsStand();
@@ -2035,7 +2089,7 @@
     }
 
     function syncMainCalcAreaUI() {
-      if (isFillInTopComboMode() && !mboState.comboReadyForAdd) {
+      if (isSpinnerNineComboGateActive()) {
         mboState.mainAreaCollapsed = true;
       }
       const wrap = document.getElementById('alignedCalcWrap');
@@ -2046,7 +2100,7 @@
     }
 
     function toggleMainCalcArea() {
-      if (isFillInTopComboMode() && !mboState.comboReadyForAdd) {
+      if (isSpinnerNineComboGateActive()) {
         return;
       }
       mboState.mainAreaCollapsed = !mboState.mainAreaCollapsed;
@@ -2065,6 +2119,8 @@
       syncRightPanelUI();
     }
   </script>
+
+
 
 
 
@@ -3041,20 +3097,35 @@
       inp.value = hasComma ? ',' : '';
     }
 
-    function renderComboPrepArea() {
-      const modeLabels = {
-        prev: 'முன்னி (Previous Number)',
-        next: 'தொடரி (Next Number)',
-        asc: 'ஏறுவரிசை (Ascending Order)',
-        desc: 'இறங்குவரிசை (Descending Order)',
-        missing: 'விடுபட்ட எண் (Missing Number)',
-        odd: 'ஒற்றை எண் (Odd Numbers)',
-        even: 'இரட்டை எண் (Even Numbers)',
-        prime: 'பகா எண் (Prime Numbers)',
-        pattern: 'அமைப்பு (Number Pattern)',
-        multiples: 'மடங்குகள் (Multiples)',
-        skip: 'தாவி எண்ணுதல் (Skip Counting)'
-      };
+function renderComboPrepArea() {
+      const isTa = mboState.lang === 'ta';
+      const modeLabels = isTa
+        ? {
+            prev: 'முன்னி',
+            next: 'தொடரி',
+            asc: 'ஏறுவரிசை',
+            desc: 'இறங்குவரிசை',
+            missing: 'விடுபட்ட எண்',
+            odd: 'ஒற்றை எண்',
+            even: 'இரட்டை எண்',
+            prime: 'பகா எண்',
+            pattern: 'அமைப்பு',
+            multiples: 'மடங்குகள்',
+            skip: 'தாவி எண்ணுதல்'
+          }
+        : {
+            prev: 'Predecessor',
+            next: 'Successor',
+            asc: 'Ascending Order',
+            desc: 'Descending Order',
+            missing: 'Missing Number',
+            odd: 'Odd Numbers',
+            even: 'Even Numbers',
+            prime: 'Prime Numbers',
+            pattern: 'Number Pattern',
+            multiples: 'Multiples',
+            skip: 'Skip Counting'
+          };
       const label = modeLabels[mboState.comboMode] || mboState.comboMode;
       const nineCls = isSpinnerNineAddMode() ? ' spinner-nine-mode' : '';
 
@@ -3066,17 +3137,20 @@
         if (isFixed) {
           stateCls = ' combo-fixed';
         } else if (draftVal !== '' && expectedStr !== '') {
-          if (draftVal === expectedStr) {
+          const normDraft = normalizeNumericStr(draftVal);
+          const normExp = normalizeNumericStr(expectedStr);
+          if (normDraft === normExp) {
             stateCls = ' combo-ok';
-          } else if (!expectedStr.startsWith(draftVal)) {
+          } else if (!normExp.startsWith(normDraft)) {
             stateCls = ' combo-err';
           }
         }
+        const displayVal = formatNumberBySystem(draftVal);
         return `
           <div class="combo-box-card${isFixed ? ' prefilled-card' : ''}">
             <span class="input-spot-wrap">
               <input type="text" id="comboPrepInp${idx}" class="combo-prep-input${stateCls}"
-                value="${draftVal}" ${isFixed ? 'readonly' : ''}
+                value="${displayVal}" ${isFixed ? 'readonly' : ''}
                 placeholder="${isFixed ? '' : '?'}"
                 oninput="onComboDraftInput(${idx}, this.value)" />
             </span>
@@ -3084,16 +3158,23 @@
         `;
       }).join('');
 
+      const readyText = mboState.comboReadyForAdd
+        ? (isTa ? '✓ கூட்டலுக்குத் தயார்' : '✓ Ready for Addition')
+        : (isTa ? 'விடுபட்டவற்றை நிரப்பவும்' : 'Fill blanks to continue');
+
       return `
         <div class="combo-prep-panel${nineCls}" id="comboPrepPanel">
           <div class="combo-prep-header">
             <span>${label}</span>
-            <span>${mboState.comboReadyForAdd ? '✓ Ready for Addition' : 'Fill blanks (No digit limit)'}</span>
+            <span>${readyText}</span>
           </div>
           <div class="combo-prep-grid">${cardsHtml}</div>
         </div>
       `;
     }
+
+
+
 
     function renderQuestionCells(digitsArr, rowTag, expPrefix) {
       const startIdx = getFirstNonZeroDigitIndex(digitsArr);
